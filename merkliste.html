@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>merkliste – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{localStorage.setItem('statio-angemeldet','true')}catch(e){}</script>
+<script src="js/main.js" defer></script>
+<style>
+.lauf3 { position: absolute; left: 0; top: 620rem; width: 1440rem; height: 56rem; background: var(--orange); color: var(--tinte); overflow: hidden; display: flex; align-items: center; }
+.lauf3 .lauf__spur { gap: calc(28 * var(--tu)); animation-duration: 50s; }
+.lauf3 .lauf__spur span, .lauf3 .lauf__spur i { flex: none; }
+.mz { display: grid; grid-template-columns: 106rem 208rem 1fr 300rem 220rem; align-items: start; padding: calc(32 * var(--tu)) 0; border-top: 2rem solid rgba(43,21,17,.25); transition: opacity .3s; }
+.mz:first-child { border-top-color: rgba(43,21,17,.5); }
+.mz__bild { height: calc(150 * var(--tu)); display: flex; align-items: center; justify-content: center; }
+.mz__bild img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mz__text { display: flex; flex-direction: column; gap: calc(8 * var(--tu)); padding: 0 calc(40 * var(--tu)) 0 calc(48 * var(--tu)); }
+.mz__chips { display: flex; gap: calc(10 * var(--tu)); margin-top: calc(10 * var(--tu)); flex-wrap: wrap; }
+.mz__chips .chip { pointer-events: none; height: calc(32 * var(--tu)); }
+.mz__knapp { display: flex; flex-direction: column; gap: calc(8 * var(--tu)); padding-top: calc(6 * var(--tu)); }
+.mz__rechts { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; align-self: stretch; text-align: right; }
+.mz__aktion { display: flex; align-items: center; gap: calc(18 * var(--tu)); }
+.mz__aktion .entfernen { text-decoration: underline; text-underline-offset: 3px; opacity: .65; }
+.mz__aktion .entfernen:hover { opacity: 1; }
+.mz__korb { width: calc(48 * var(--tu)); height: calc(48 * var(--tu)); border-radius: 50%; background: var(--orange); color: var(--tinte); display: grid; place-items: center; transition: transform .15s; }
+.mz__korb:hover { transform: scale(1.06); }
+.mz__korb svg { width: calc(22 * var(--tu)); height: calc(22 * var(--tu)); }
+.m-summe { display: flex; justify-content: space-between; align-items: flex-start; padding-top: calc(48 * var(--tu)); border-top: 2rem solid rgba(43,21,17,.25); }
+.m-summe__rechts { display: flex; flex-direction: column; align-items: flex-end; gap: calc(20 * var(--tu)); }
+.m-leer { padding: calc(48 * var(--tu)) 0; border-top: 2rem solid rgba(43,21,17,.5); }
+@media (max-width: 820px) { .mz { grid-template-columns: 50px 90px 1fr; gap: 10px; } .mz__knapp { display: none; } .mz__rechts { grid-column: 1 / -1; flex-direction: row; } }
+@media (max-width: 820px) {
+  .mz { grid-template-columns: 96px minmax(0, 1fr); gap: 10px 14px; position: relative; }
+  .mz > .h3.c-orange { position: absolute; left: 0; top: 18px; font-size: 14px; z-index: 1; }
+  .mz__bild { grid-row: 1 / 3; }
+  .mz__text { padding: 0; }
+  .mz__knapp { grid-column: 2; }
+  .mz__rechts { grid-column: 1 / -1; flex-direction: row; align-items: center; text-align: left; }
+  .mz__bild { height: 110px; }
+}
+@media (max-width: 820px) { .m-summe { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 16px !important; } .m-summe__rechts { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 14px !important; } .m-summe__rechts .ue { font-family: var(--f-kopf) !important; font-style: normal !important; font-weight: 800 !important; font-size: 22px !important; line-height: 1.1 !important; letter-spacing: -.5px !important; } .m-summe__rechts .btn { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body data-seite="merkliste" data-nav="dunkel">
+<div id="nav"></div>
+
+<main class="cv" style="height:2268rem">
+  <section class="sec m-salbei kopf-hell">
+    <div class="bx b-salbei voll" style="--x:0;--y:0;--w:1440;--h:620"></div>
+    <svg class="topo deko" style="left:0rem;top:0rem;width:1440rem;height:620rem;overflow:hidden" viewBox="0 0 1440 620" fill="none" stroke="#2B1511"><path d="M1238.3 400.0L1242.9 408.5L1242.6 417.2L1237.1 425.0L1227.4 430.9L1215.7 434.9L1204.1 437.5L1193.9 439.6L1185.2 442.2L1177.3 445.6L1169.1 449.4L1160.0 452.6L1150.0 454.4L1139.6 454.6L1129.4 453.3L1119.4 451.2L1109.3 448.8L1098.9 446.1L1088.2 442.8L1078.1 438.2L1070.3 431.9L1066.3 424.0L1066.7 415.5L1070.9 407.2L1077.1 400.0L1083.1 393.9L1086.9 388.3L1088.2 382.3L1087.8 375.1L1087.8 367.0L1090.1 358.5L1095.8 351.1L1104.6 345.6L1115.6 342.5L1127.4 341.6L1139.0 341.9L1150.0 342.8L1160.7 344.0L1171.1 345.5L1181.1 348.1L1189.9 352.1L1197.0 357.6L1202.1 363.9L1206.0 370.2L1209.9 376.1L1215.2 381.3L1222.4 386.6L1230.7 392.6L1238.3 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1320.6 400.0L1324.4 415.9L1324.0 432.3L1316.9 447.8L1302.2 460.8L1281.5 469.9L1258.0 474.8L1235.4 477.1L1216.1 479.3L1200.2 483.9L1185.6 492.0L1169.5 502.7L1150.0 513.4L1127.0 520.8L1102.6 522.5L1079.5 517.9L1060.0 508.0L1044.7 495.0L1032.6 481.3L1022.1 467.9L1012.3 455.0L1003.5 442.0L997.2 428.3L995.3 414.1L998.2 400.0L1004.8 386.8L1012.6 374.5L1019.0 362.4L1023.0 349.2L1025.7 334.0L1030.1 317.0L1039.2 300.0L1054.9 286.0L1076.8 277.7L1102.2 276.4L1127.4 281.4L1150.0 290.2L1169.1 299.5L1186.0 306.9L1202.9 311.6L1221.2 314.7L1240.9 318.0L1260.6 323.5L1277.9 332.1L1291.5 343.4L1301.3 356.6L1308.6 370.6L1314.9 385.0L1320.6 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1404.6 400.0L1390.4 421.9L1376.7 442.1L1364.2 461.4L1350.9 480.3L1334.4 497.9L1313.1 512.9L1287.7 524.2L1260.3 532.3L1233.2 539.0L1206.8 546.8L1179.9 557.2L1150.0 569.5L1115.7 580.6L1077.9 586.4L1040.4 583.2L1008.5 569.7L986.1 547.9L974.1 521.7L969.8 495.7L967.5 472.9L962.2 453.8L951.3 436.9L936.1 419.5L921.0 400.0L911.0 378.2L909.6 355.4L917.4 333.3L932.1 312.9L950.7 294.1L971.1 276.2L993.3 258.6L1018.5 242.4L1048.1 229.7L1081.7 223.4L1116.8 225.3L1150.0 234.7L1178.8 248.7L1203.0 263.0L1225.5 273.8L1250.3 279.8L1280.5 282.3L1316.1 285.0L1353.4 291.9L1386.3 305.5L1409.0 325.7L1418.5 350.2L1415.6 375.8L1404.6 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1495.9 400.0L1464.0 428.6L1429.4 451.8L1400.6 471.9L1381.1 492.4L1368.9 516.3L1357.9 544.0L1341.7 572.9L1316.0 599.0L1280.8 618.6L1239.1 630.1L1194.6 634.6L1150.0 634.6L1105.8 632.5L1061.5 628.7L1017.5 621.4L976.3 608.2L942.1 587.6L918.5 560.3L906.6 529.3L903.1 498.7L901.1 471.4L893.6 447.6L876.4 424.9L851.1 400.0L824.7 370.3L806.6 336.3L804.9 301.0L822.7 269.2L857.3 244.5L902.0 228.3L949.1 218.8L993.6 212.5L1034.0 206.2L1072.2 198.9L1110.4 192.0L1150.0 188.2L1189.9 190.0L1228.4 197.5L1264.3 209.0L1298.7 221.7L1334.6 233.5L1374.5 244.6L1418.2 257.5L1461.5 275.5L1496.8 300.5L1516.4 332.0L1515.7 366.7L1495.9 400.0Z" stroke-opacity="0.22" stroke-width="1.6"/><path d="M1563.6 400.0L1542.2 435.7L1509.3 466.7L1473.1 492.7L1441.8 516.6L1419.4 543.1L1404.0 575.8L1388.5 615.2L1364.2 656.9L1325.7 693.7L1273.0 717.8L1211.7 724.6L1150.0 714.6L1094.3 692.7L1047.0 666.1L1005.8 641.1L966.5 620.0L926.2 601.9L885.4 583.2L847.6 560.7L816.9 533.1L795.4 501.7L781.3 468.4L770.1 434.6L757.6 400.0L743.1 362.9L730.8 322.2L728.5 279.1L743.7 237.6L779.9 203.4L834.1 181.3L897.8 172.5L961.2 173.7L1017.3 178.1L1064.4 178.8L1106.5 171.4L1150.0 156.6L1199.5 139.4L1255.6 127.2L1314.2 125.5L1369.5 136.8L1416.9 159.2L1455.3 188.6L1487.0 221.0L1514.9 254.1L1540.1 288.1L1559.8 324.0L1569.2 361.8L1563.6 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1584.8 400.0L1594.2 440.5L1595.1 482.6L1582.8 524.1L1557.4 562.9L1523.2 598.3L1485.2 632.1L1445.7 666.8L1402.9 703.3L1352.8 739.0L1292.3 767.8L1222.7 782.4L1150.0 777.9L1082.6 754.3L1027.1 717.6L984.2 677.0L948.6 641.5L910.9 615.7L863.5 598.3L804.6 583.5L739.8 563.9L680.1 534.7L636.7 495.2L616.0 448.7L617.6 400.0L635.3 353.1L660.9 309.3L689.3 267.9L719.8 228.1L755.9 190.6L801.3 158.6L856.9 135.5L919.3 123.4L982.7 120.3L1042.0 121.0L1096.5 118.6L1150.0 108.3L1208.9 90.5L1277.4 70.8L1354.4 58.4L1432.2 61.6L1499.7 84.5L1547.5 124.8L1571.9 175.9L1577.4 229.1L1573.7 278.5L1570.9 321.9L1575.0 361.3L1584.8 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1610.3 400.0L1631.4 443.9L1660.6 494.7L1682.5 552.7L1683.1 613.1L1655.2 668.4L1600.9 712.2L1529.2 742.1L1450.5 760.4L1372.5 771.9L1297.4 780.8L1223.8 787.9L1150.0 790.6L1076.9 784.3L1008.3 766.2L948.1 737.5L897.3 703.1L851.6 669.2L803.0 640.2L744.1 615.6L673.1 590.6L596.9 558.6L529.9 515.0L487.9 460.3L481.9 400.0L512.7 341.9L570.6 292.5L640.0 253.8L705.9 222.5L760.0 192.8L803.0 159.8L842.3 122.3L886.3 83.8L940.7 50.1L1005.3 26.2L1076.5 13.4L1150.0 9.4L1224.2 9.8L1300.3 11.6L1379.9 15.8L1461.5 26.5L1538.5 49.5L1600.9 87.8L1639.3 140.1L1650.3 200.0L1639.4 259.6L1619.8 312.8L1606.6 358.4L1610.3 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M1720.6 400.0L1724.8 452.4L1739.3 509.3L1756.7 574.0L1763.2 645.1L1744.2 715.6L1691.7 775.0L1608.5 813.7L1506.7 827.7L1401.8 820.8L1306.0 803.1L1223.5 786.4L1150.0 779.0L1077.4 781.9L999.2 789.6L914.9 793.0L829.5 784.3L750.4 760.5L682.5 723.7L625.3 678.7L574.8 629.9L526.6 578.8L481.4 524.0L445.8 464.2L431.0 400.0L446.3 335.9L493.6 278.2L565.3 232.3L646.4 198.7L721.0 172.1L779.8 143.7L823.5 105.4L861.9 54.5L908.2 -4.1L972.2 -59.3L1055.2 -98.7L1150.0 -113.8L1245.7 -103.2L1333.0 -72.8L1408.4 -31.9L1474.3 11.1L1535.5 52.2L1594.3 92.4L1648.4 135.2L1691.6 183.5L1718.1 237.1L1727.0 293.0L1724.4 347.6L1720.6 400.0Z" stroke-opacity="0.22" stroke-width="1.6"/><path d="M1909.7 400.0L1906.1 468.9L1883.2 536.0L1850.3 600.8L1812.2 664.7L1767.0 727.8L1708.6 786.7L1631.8 834.7L1536.9 864.0L1431.6 870.7L1327.2 857.8L1232.7 835.0L1150.0 815.2L1072.4 808.3L988.7 816.7L890.6 833.6L778.0 846.0L661.3 840.9L557.0 810.5L480.4 755.7L438.5 684.4L427.4 607.2L435.2 532.6L448.3 464.0L458.9 400.0L467.7 337.8L481.9 276.1L510.0 216.5L555.7 162.5L616.0 116.3L682.8 76.5L748.6 37.8L811.5 -5.8L876.4 -57.2L951.7 -112.4L1043.4 -160.8L1150.0 -189.2L1261.7 -187.5L1364.2 -153.5L1445.8 -94.4L1503.4 -23.8L1544.5 44.0L1582.9 100.3L1631.4 144.3L1694.9 182.2L1767.8 222.8L1836.6 272.6L1886.7 332.9L1909.7 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M2070.7 400.0L2089.6 485.6L2056.7 568.2L1981.5 638.4L1883.0 693.0L1780.9 735.1L1687.2 771.9L1603.5 809.2L1523.8 848.2L1439.9 884.6L1348.0 911.6L1249.8 924.6L1150.0 923.9L1052.0 915.2L954.3 905.6L851.3 899.2L738.3 893.7L616.9 881.0L498.1 851.3L400.0 798.4L340.2 723.7L327.2 635.9L355.7 547.3L407.4 467.7L458.7 400.0L491.3 340.0L499.6 279.3L492.2 211.4L487.0 135.0L502.0 55.8L547.3 -17.2L622.2 -76.2L717.8 -118.3L823.0 -146.5L930.8 -166.3L1039.4 -181.9L1150.0 -192.1L1262.4 -191.3L1371.5 -172.4L1468.2 -131.9L1544.3 -72.8L1598.2 -4.4L1638.0 62.2L1678.9 119.0L1736.2 165.7L1816.5 208.9L1912.8 258.5L2005.6 322.0L2070.7 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M2131.7 400.0L2160.6 492.1L2144.0 584.4L2076.0 665.6L1966.0 726.2L1835.0 763.9L1706.9 785.6L1598.2 804.4L1511.7 833.7L1437.2 880.0L1358.8 939.6L1264.0 999.7L1150.0 1044.9L1023.9 1063.4L897.7 1052.0L781.3 1016.2L678.1 965.8L585.1 909.7L498.0 851.4L417.0 789.4L349.1 720.1L305.4 642.2L294.6 558.7L316.2 476.0L358.5 400.0L402.5 331.9L431.2 266.7L437.8 195.8L430.4 112.4L428.2 16.6L453.1 -82.5L518.8 -169.5L625.1 -229.4L758.6 -254.1L899.9 -246.2L1032.6 -217.4L1150.0 -182.7L1255.3 -153.7L1356.6 -133.8L1459.9 -118.0L1564.7 -97.3L1664.6 -64.3L1751.8 -16.7L1823.8 42.1L1884.7 106.3L1943.6 172.4L2007.4 240.9L2074.2 315.8L2131.7 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M2149.1 400.0L2128.4 489.2L2100.8 576.4L2057.2 660.2L1989.1 735.4L1895.2 795.9L1784.2 839.1L1669.9 869.1L1564.0 896.5L1469.0 933.2L1376.9 986.2L1274.0 1051.9L1150.0 1116.4L1005.4 1160.2L853.2 1166.9L713.2 1130.0L603.1 1055.7L529.2 960.1L483.9 861.1L450.4 771.6L411.9 695.0L360.5 626.4L301.0 557.5L247.4 482.3L214.7 400.0L210.5 314.4L232.3 229.8L270.1 147.7L313.8 65.8L360.6 -19.4L416.4 -107.9L492.3 -193.4L596.8 -263.3L728.8 -304.1L876.2 -307.4L1021.5 -275.9L1150.0 -222.8L1257.9 -167.5L1353.8 -126.6L1453.5 -107.3L1570.3 -104.0L1706.8 -102.4L1851.8 -85.8L1985.1 -43.6L2087.1 25.4L2147.7 113.9L2169.5 210.9L2165.3 307.5L2149.1 400.0Z" stroke-opacity="0.22" stroke-width="1.6"/><path d="M2210.8 400.0L2117.9 488.2L2037.7 564.7L1981.9 638.6L1945.1 717.8L1910.1 803.8L1858.9 890.8L1780.8 969.1L1676.6 1031.4L1554.6 1076.3L1424.3 1108.7L1289.9 1135.8L1150.0 1160.7L1001.8 1179.5L847.4 1181.7L697.8 1155.8L569.7 1095.8L478.4 1006.0L428.1 899.8L408.2 794.1L395.6 701.5L365.6 624.9L303.5 557.0L212.9 485.4L115.2 400.0L40.2 298.9L13.6 189.2L45.9 83.4L130.2 -7.6L247.6 -79.4L377.1 -135.1L505.1 -181.9L628.8 -225.0L752.7 -264.1L881.9 -292.6L1016.4 -302.6L1150.0 -290.1L1275.3 -258.9L1389.8 -219.6L1499.8 -184.6L1617.5 -160.6L1754.1 -145.0L1909.9 -126.1L2070.7 -89.1L2210.5 -23.9L2301.7 69.7L2327.7 181.5L2290.6 296.0L2210.8 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/><path d="M2291.7 400.0L2196.1 495.3L2091.2 574.6L2004.4 645.0L1950.3 719.9L1923.4 810.9L1902.2 920.7L1859.3 1040.0L1775.4 1150.0L1647.1 1230.8L1486.7 1270.0L1315.0 1267.7L1150.0 1235.3L999.9 1189.1L862.9 1141.8L732.5 1097.8L605.7 1052.7L486.5 998.6L384.6 929.9L307.8 847.4L255.4 757.6L216.0 667.8L172.5 581.3L111.9 494.6L34.9 400.0L-41.4 291.4L-88.7 170.2L-80.6 47.1L-4.2 -61.3L133.0 -140.3L306.4 -184.1L485.5 -199.6L647.0 -203.1L783.4 -212.7L902.6 -239.2L1020.4 -281.3L1150.0 -327.1L1294.5 -360.0L1447.0 -367.4L1596.2 -345.7L1734.1 -300.3L1860.4 -240.9L1980.4 -174.9L2098.2 -103.7L2209.8 -23.6L2301.0 69.9L2352.4 176.9L2349.4 290.7L2291.7 400.0Z" stroke-opacity="0.09" stroke-width="1.1"/></svg>
+    <p class="a ft pfad o65 nw" style="--x:35;--y:62"><button class="ft" data-pfad-konto>konto</button> &nbsp;›&nbsp; <a href="merkliste.html" aria-current="page">merkliste</a></p>
+    <p class="a h4 c-orange nw" style="--x:56;--y:247">deine nächsten funde</p>
+    <h1 class="a ueL nw" style="--x:56;--y:281">merkliste</h1>
+    <p class="a riesig r nur-desktop" id="anzahl-gross" style="--x:1084;--y:80;--w:300;font-size:64rem;line-height:77rem;color:var(--orange);letter-spacing:-2rem">03</p>
+    <p class="a stk pre nur-desktop" style="--x:960;--y:186;transform:rotate(8deg)">stücke
+gemerkt</p>
+    <svg class="pfeil" style="left:1072rem;top:275rem;width:57rem;transform:rotate(0deg)" viewBox="0 0 47 45" fill="none"><path d="M1 1C1.2 2 2.8 5 6 9.8C9.2 14.6 17 21 26.3 27.9C31.2 31.6 36.6 33 41.3 36.2C43.3 37.5 40.7 41.5 40.2 42.7C39.2 45 43.9 37.3 45.8 29.7C44.9 27.9 43.3 27.2 42.1 26.4L40.2 25.1" stroke="#2B1511" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bx nur-desktop" style="--x:56;--y:520;--w:1328;--h:2;background:rgba(43,21,17,.3)"></div>
+    <div class="a m-weg" style="--x:56;--y:540"><p class="ft o6">gesamtwert</p><p class="h4" id="m-wert" style="margin-top:calc(2 * var(--tu))">CHF 2420.40</p></div>
+    <div class="a m-weg" style="--x:356;--y:540"><p class="ft o6">davon knapp</p><p class="h4" id="m-knapp" style="margin-top:calc(2 * var(--tu))">2 stücke</p></div>
+    <div class="a m-weg" style="--x:656;--y:540"><p class="ft o6">zuletzt gemerkt</p><p class="h4" style="margin-top:calc(2 * var(--tu))">20. november 2026</p></div>
+    <div class="a m-sort" style="--y:542;left:auto;right:56rem;display:flex;align-items:center;gap:calc(14 * var(--tu))"><p class="h4 nw">sortieren nach:</p>
+      <div class="auswahl" id="sort" data-optionen="zuletzt:zuletzt gemerkt|auf:preis aufsteigend|ab:preis absteigend|name:name a–z"></div></div>
+  </section>
+  <div class="lauf3 nur-desktop"><div class="lauf__spur h4"><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i><span>meist nur wenige exemplare</span><i class="ft">✦</i><span>jedes stück mit echtheitsnachweis</span><i class="ft">✦</i><span>gemerkt heisst nicht reserviert</span><i class="ft">✦</i></div></div>
+  <div class="a" id="liste" style="--x:56;--y:746;--w:1328;display:block"></div>
+  <section class="sec m-braun" data-m="spalten">
+    <div data-nach class="bx b-braun" style="--x:0;--y:1808;--w:1440;--h:460"></div>
+    <span data-nach class="a nur-desktop" style="--x:56;--y:1870;width:calc(72 * var(--tu));height:calc(72 * var(--tu));border-radius:50%;background:var(--orange);display:grid;place-items:center"><span class="svg-wrap" data-icon="glocke" style="width:calc(30 * var(--tu));height:calc(30 * var(--tu));color:var(--tinte)"></span></span>
+    <h2 data-nach class="a ue c-orange nw" style="--x:56;--y:1962">kein stück<br>mehr verpassen.</h2>
+    <p data-nach class="a ft c-salbei" data-mtext="" style="--x:56;--y:2106;--w:460">wir informieren dich per e-mail, wenn ein gemerktes stück fast ausverkauft ist.</p>
+    <a data-nach class="a btn-alt b-salbei" href="benachrichtigung.html" data-benachrichtigung style="--x:56;--y:2168">benachrichtigung einschalten</a>
+    <img data-nach class="a img voll" src="bilder/m_band.jpg" alt="abenteurer in oranger daunenjacke bei sonnenuntergang" style="--x:720;--y:1808;--w:720;--h:460;object-fit:cover;object-position:50% 28%">
+  </section>
+</main>
+<div id="footer"></div>
+<script>
+const DETAIL = {
+  messingschale: { text: "handgetriebene schale aus einem verlassenen flusslager.", chips: ["rio negro", "ca. 1910"], ub: 4, von: 5 },
+  feldspaten: { text: "klappbarer spaten aus einem expeditionslager am rio solimões.", chips: ["rio solimões", "ca. 1920"], ub: 3, von: 5 },
+  ammonit: { text: "versteinerter ammonit aus dem flussbett des marañón.", chips: ["rio marañón", "jura"], ub: 1, von: 1 },
+  buegelkanne: { chips: ["ucayali"], ub: 1, von: 1 }, feldstecher: { chips: ["ca. 1930"], ub: 2, von: 3 }, schere: { chips: ["aruma"], ub: 2, von: 4 },
+  schriftrolle: { chips: ["iquitos"], ub: 1, von: 1 }, handtrommel: { chips: ["napo"], ub: 3, von: 5 }, buegelsaege: { chips: ["madeira"], ub: 2, von: 3 },
+};
+let sortierung = "zuletzt";
+function zeile(id, i) {
+  const p = PRODUKTE[id], d = DETAIL[id] || {};
+  const link = produktLink(id);
+  const punkte = d.von ? Array.from({ length: d.von }, (_, k) => `<i class="${k < d.ub ? "an" : ""}"></i>`).join("") : "";
+  const knapp = d.von ? `<div class="punkte">${punkte}</div><p class="ft c-orange nw">${d.ub} von ${d.von} übrig${d.von === 1 ? " · einzelstück" : ""}</p>` : `<p class="ft o6">sofort lieferbar</p>`;
+  return `<div class="mz" data-id="${id}">
+    <p class="h3 c-orange">${String(i + 1).padStart(3, "0")}</p>
+    <a class="mz__bild" href="${link}"><img src="${p.bild}" alt="${p.name}"></a>
+    <div class="mz__text"><a class="h3" href="${link}">${p.name}</a><p class="ft o7">${d.text || p.text}</p>
+      ${d.chips ? `<div class="mz__chips">${d.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>` : ""}</div>
+    <div class="mz__knapp">${knapp}</div>
+    <div class="mz__rechts"><p class="h3">${chf(p.preis)}</p>
+      <div class="mz__aktion"><button class="ft entfernen" data-entfernen="${id}">entfernen</button>
+        <button class="mz__korb" data-in-korb="${id}" data-direkt aria-label="${p.name} in den warenkorb">${ICON.korb}</button></div></div>
+  </div>`;
+}
+function zeichnen() {
+  let l = Merk.get().filter(id => PRODUKTE[id]);
+  if (sortierung === "auf") l = [...l].sort((a, b) => PRODUKTE[a].preis - PRODUKTE[b].preis);
+  if (sortierung === "ab") l = [...l].sort((a, b) => PRODUKTE[b].preis - PRODUKTE[a].preis);
+  if (sortierung === "name") l = [...l].sort((a, b) => PRODUKTE[a].name.localeCompare(PRODUKTE[b].name));
+  const s = l.reduce((a, id) => a + PRODUKTE[id].preis, 0);
+  const knapp = l.filter(id => DETAIL[id] && DETAIL[id].ub <= 3).length;
+  document.getElementById("m-wert").textContent = chf(s);
+  document.getElementById("m-knapp").textContent = knapp + (knapp === 1 ? " stück" : " stücke");
+  document.getElementById("anzahl-gross").textContent = String(l.length).padStart(2, "0");
+  const html = l.length ? l.map(zeile).join("") + `<div class="m-summe"><div><p class="h4">gesamtwert · ${l.length} ${l.length === 1 ? "stück" : "stücke"}</p><p class="ft o6" style="margin-top:calc(6 * var(--tu))">inkl. mwst., zzgl. versand</p></div>
+      <div class="m-summe__rechts"><p class="ue nw">${chf(s)}</p><button class="btn btn--primaer" id="alle-korb">alle in den warenkorb</button></div></div>`
+    : `<div class="m-leer"><p class="h3">deine merkliste ist leer.</p><p class="ft" style="margin:calc(8 * var(--tu)) 0 calc(24 * var(--tu))">tippe auf das herz bei einem produkt, um es hier zu speichern.</p><a class="btn btn--primaer" href="fundstuecke.html">fundstücke entdecken${ICON.pfeil}</a></div>`;
+  listenModus(true, html);
+  const a = document.getElementById("alle-korb"); if (a) a.onclick = () => { l.forEach(id => Korb.add(id)); oeffne("korb"); };
+}
+function seiteStart() {
+  zeichnen(); addEventListener("resize", zeichnen); document.fonts && document.fonts.ready.then(zeichnen);
+  document.getElementById("liste").addEventListener("click", e => { const b = e.target.closest("[data-entfernen]"); if (!b) return; Merk.weg(b.dataset.entfernen); zeichnen(); });
+  document.getElementById("sort").addEventListener("wahl", e => { sortierung = e.detail; zeichnen(); });
+}</script>
+</body>
+</html>

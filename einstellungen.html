@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>einstellungen – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-seite="konto" data-nav="dunkel">
+<div id="nav"></div>
+<main class="sx">
+  <p class="ft pfad sx-pfad"><button class="ft" data-pfad-konto>konto</button> &nbsp;›&nbsp; <a href="einstellungen.html" aria-current="page">einstellungen</a></p>
+  <header class="sx-kopf">
+    <p class="h4 c-orange">alles nach deinem kompass</p>
+    <h1 class="ue">einstellungen</h1>
+    <p class="ft sx-intro">bestimme selbst, wann und worüber wir dich informieren.</p>
+  </header>
+  <section class="sx-raster">
+    <div class="sx-block">
+      <div class="sx-blockkopf"><span class="sx-nr">01</span><p class="h3">benachrichtigungen</p></div>
+      <label class="sx-zeile sx-schalter"><span><span class="ft">neue fundstücke</span><span class="ft o6 sx-unter">sobald ein neues stück auftaucht.</span></span><input type="checkbox" checked><i></i></label>
+      <label class="sx-zeile sx-schalter"><span><span class="ft">limitierte fundstücke</span><span class="ft o6 sx-unter">bevor sie vergriffen sind.</span></span><input type="checkbox" checked><i></i></label>
+      <label class="sx-zeile sx-schalter"><span><span class="ft">newsletter</span><span class="ft o6 sx-unter">tipps zur vorbereitung, einmal im monat.</span></span><input type="checkbox"><i></i></label>
+      <label class="sx-zeile sx-schalter"><span><span class="ft">versand-updates</span><span class="ft o6 sx-unter">wenn deine bestellung unterwegs ist.</span></span><input type="checkbox" checked><i></i></label>
+    </div>
+    <div class="sx-block">
+      <div class="sx-blockkopf"><span class="sx-nr">02</span><p class="h3">darstellung</p></div>
+      <div class="sx-zeile"><p class="ft">sprache</p><div class="auswahl" data-optionen="de:deutsch|fr:français|en:english"></div></div>
+      <div class="sx-zeile"><p class="ft">währung</p><div class="auswahl" data-optionen="chf:CHF|eur:EUR"></div></div>
+      <label class="sx-zeile sx-schalter"><span><span class="ft">weniger bewegung</span><span class="ft o6 sx-unter">animationen auf der website reduzieren.</span></span><input type="checkbox"><i></i></label>
+    </div>
+    <div class="sx-block">
+      <div class="sx-blockkopf"><span class="sx-nr">03</span><p class="h3">konto</p></div>
+      <div class="sx-zeile"><p class="ft">daten exportieren</p><button class="sx-link ft" data-toast="dein export wird vorbereitet und per e-mail geschickt.">anfordern →</button></div>
+      <div class="sx-zeile"><p class="ft">konto löschen</p><button class="sx-link ft c-orange" data-toast="schreib uns, wir helfen dir beim löschen deines kontos.">löschen →</button></div>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script>
+function seiteStart() {
+  document.querySelectorAll(".sx-schalter input").forEach(i => i.onchange = () => toast("einstellung gespeichert."));
+  document.querySelectorAll(".auswahl").forEach(a => a.addEventListener("wahl", () => toast("einstellung gespeichert.")));
+}
+</script>
+</body>
+</html>

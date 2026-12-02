@@ -1,0 +1,46 @@
+statio – website (prototyp)
+===========================
+
+öffnen
+-------
+doppelklick auf index.html. alles läuft lokal im browser, ohne server und ohne internet.
+
+aufbau
+------
+die desktop-ansicht ist eine 1:1-umsetzung der figma-frames (1440 px breit) und
+skaliert auf jede bildschirmbreite. unter 820 px breite werden die inhalte
+untereinander angezeigt (vereinfachte mobile ansicht).
+
+hauptseiten
+  index.html                 home
+  ausruestung.html           ausrüstung (filter öffnen = ausrüstung_filter)
+  produktdetails.html        produktdetails regenjacke
+  fundstuecke.html           fundstücke
+  einsteiger.html            einsteiger mit checkliste
+  checkout.html              checkout
+  bestellbestaetigung.html   bestellbestätigung
+  warenkorb                  seitliche schublade (warenkorb-symbol oben rechts)
+
+unterseiten
+  fundstueckdetails.html     fundstückdetails (messingschale aru)
+  paketdetails.html          einsteiger-paket
+  bewertung                  popup auf paketdetails («alle 34 bewertungen»)
+  benachrichtigung           popup auf fundstücke («benachrichtigung einschalten»)
+  login_konto / anmelden     personen-symbol oben rechts
+  bestellungen.html          meine bestellungen (angemeldet)
+  bestelldetails.html        bestelldetails #ST-20418
+  merkliste.html             herz-symbol oben rechts
+
+schriften
+---------
+die originalschriften (forma djr deck, itc avant garde gothic pro, obviously) sind
+adobe fonts. über creative cloud aktivierte schriften kann ein browser nicht nutzen.
+solange kein adobe-web-projekt verknüpft ist, zeigt die seite ähnliche ersatzschriften
+aus dem ordner «fonts». anleitung zum verknüpfen: css/fonts.css
+
+ordner
+------
+css/      gestaltung (style.css) und schrift-verknüpfung (fonts.css)
+js/       gemeinsame funktionen: navigation, footer, warenkorb, suche, popups
+bilder/   alle bilder aus figma
+fonts/    ersatzschriften

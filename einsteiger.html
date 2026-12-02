@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>einsteiger – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+<style>
+  .ck-liste { display: flex; flex-direction: column; gap: calc(56 * var(--tu)); }
+  .ck-kopf { display: flex; align-items: center; gap: calc(18 * var(--tu)); padding-bottom: calc(16 * var(--tu)); }
+  .ck-nr { font-family: var(--f-kopf); font-weight: 800; font-size: 64rem; line-height: .9; letter-spacing: -3rem; color: var(--salbei); }
+  .ck-zeile { display: flex; align-items: center; gap: calc(12 * var(--tu)); margin-bottom: calc(4 * var(--tu)); }
+  .ck-titel { font-family: var(--f-kopf); font-weight: 800; font-size: calc(26 * var(--tu)); letter-spacing: calc(-1 * var(--tu)); }
+  .tag--kontur { box-shadow: inset 0 0 0 1.5rem rgba(43,21,17,.5); }
+  .posten2 { display: flex; align-items: center; gap: calc(20 * var(--tu)); padding: calc(16 * var(--tu)) 0; border-top: 1.5rem solid rgba(43,21,17,.22); }
+  .posten2__bild { position: relative; flex: none; width: 96rem; height: 96rem; border-radius: 0; background: none; display: grid; place-items: center; transition: background .2s; }
+  .posten2__bild img { width: 100%; height: 100%; max-width: 96rem; max-height: 96rem; object-fit: contain; transition: opacity .2s, transform .3s; }
+  .posten2:hover .posten2__bild img { transform: scale(1.06) rotate(-2deg); }
+  .posten2__bild::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 26rem; height: 26rem; border-radius: 50%; display: grid; place-items: center; font: 700 14rem/26rem var(--f-text); text-align: center; transform: scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .posten2.ist-habe .posten2__bild img { opacity: .45; }
+  .posten2.ist-habe .posten2__bild::after { content: "✓"; background: var(--salbei); color: var(--braun); transform: scale(1); }
+  .posten2.ist-brauche .posten2__bild::after { content: "+"; background: var(--orange); color: var(--tinte); transform: scale(1); }
+  .posten2.ist-habe .posten2__name { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .55; }
+  .posten2__text { flex: 1; min-width: 0; }
+  .posten2__name { font-family: var(--f-kopf); font-weight: 800; font-size: calc(22 * var(--tu)); letter-spacing: calc(-.8 * var(--tu)); margin-bottom: calc(4 * var(--tu)); }
+  .posten2__rechts { display: flex; flex-direction: column; align-items: flex-end; gap: calc(10 * var(--tu)); }
+  .posten2__preis { font-family: var(--f-kopf); font-weight: 800; font-size: calc(20 * var(--tu)); letter-spacing: calc(-.6 * var(--tu)); }
+  .wahl2 { display: flex; gap: calc(4 * var(--tu)); padding: calc(3 * var(--tu)); border-radius: 99rem; box-shadow: inset 0 0 0 1.5rem rgba(43,21,17,.3); }
+  .wahl2 button { padding: calc(8 * var(--tu)) calc(16 * var(--tu)) calc(6 * var(--tu)); border-radius: 99rem; font-size: calc(15 * var(--tu)); white-space: nowrap; transition: background .2s, color .2s, transform .15s; }
+  .wahl2 button:hover { background: var(--salbei-hell); } .wahl2 button:active { transform: scale(.95); }
+  .wahl2 button.an { background: var(--braun); color: #fff; font-weight: 700; } .wahl2 button.an.brauche { background: var(--orange); color: var(--tinte); }
+  .ck-karte { position: relative; will-change: transform; display: flex; flex-direction: column; gap: calc(16 * var(--tu)); padding: 30rem 32rem 32rem; border-radius: 0; background: var(--braun); color: #fff; }
+  .ck-karte .ck-linie { background: rgba(209,211,179,.3); } .ck-karte .ueb-balken { background: rgba(209,211,179,.2); } .ck-karte .ck-karte__titel { color: var(--orange); } .ck-karte .ft.o6, .ck-karte .ck-paket { color: var(--salbei); } .ck-karte .ueb-chips .chip { color: var(--braun); }
+  .ck-spalte { height: var(--hoehe, 1500rem); }
+  .ck-karte__titel { font-family: var(--f-kopf); font-weight: 800; font-size: calc(30 * var(--tu)); letter-spacing: calc(-1.2 * var(--tu)); }
+  .ck-gross { font-family: var(--f-kopf); font-weight: 800; font-size: calc(30 * var(--tu)); letter-spacing: calc(-1.2 * var(--tu)); }
+  .ck-linie { height: 1.5rem; background: rgba(43,21,17,.2); }
+  .ck-summe { display: flex; justify-content: space-between; align-items: baseline; }
+  .ck-fertig { display: none; font-family: var(--f-text); font-weight: 700; font-size: 26rem; letter-spacing: -2rem; color: var(--orange); text-align: center; transform: rotate(-3deg); }
+  .ck-karte.fertig .ck-fertig { display: block; animation: hops .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hops { from { transform: rotate(-3deg) scale(.4); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
+  .ck-paket { text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+  .ueb-balken { height: 8rem; border-radius: 99rem; background: rgba(43,21,17,.1); overflow: hidden; }
+  .ueb-balken span { display: block; height: 100%; width: 0; background: var(--orange); border-radius: 99rem; transition: width .35s; }
+  .ueb-chips { display: flex; flex-wrap: wrap; gap: calc(6 * var(--tu)); min-height: calc(24 * var(--tu)); }
+  .ueb-chips .chip { font-size: calc(14 * var(--tu)); padding: calc(5 * var(--tu)) calc(12 * var(--tu)) calc(3 * var(--tu)); border-radius: 99rem; background: var(--salbei); cursor: pointer; }
+  @media (max-width: 820px) { .ck-spalte { height: auto; } .ck-karte { position: static; } .posten2 { flex-wrap: wrap; } .posten2__rechts { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; } }
+  .stufe-text { display: flex; flex-direction: column; gap: calc(14 * var(--tu)); }
+  .stufe { line-height: 154rem; font-size: 180rem; }
+  .faq { width: 828rem; }
+  .faq details { border-top: 1.5rem solid rgba(43,21,17,.25); }
+  .faq details:last-child { border-bottom: 1.5rem solid rgba(43,21,17,.25); }
+  .faq summary { list-style: none; position: relative; height: 112rem; cursor: pointer; }
+  .faq summary .h3 { font-size: 30rem; letter-spacing: -.9rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .h4 { position: absolute; left: 0; top: 44rem; color: var(--orange); }
+  .faq summary .h3 { position: absolute; left: 53rem; top: 37rem; }
+  .faq summary i { position: absolute; right: 0; top: 31rem; width: 52rem; height: 52rem; border-radius: 50%; background: var(--orange); display: grid; place-items: center; transition: background .2s; }
+  .faq summary i::before, .faq summary i::after { content: ""; position: absolute; width: 18rem; height: 2rem; background: var(--tinte); }
+  .faq summary i::after { transform: rotate(90deg); transition: transform .2s; }
+  .faq details[open] summary { height: 84rem; }
+  .faq details[open] summary i { background: var(--braun); top: 31rem; }
+  .faq details[open] summary i::before { background: #fff; }
+  .faq details[open] summary i::after { transform: rotate(0); background: #fff; }
+  .faq details p { padding: 0 90rem 38rem 53rem; }
+  .eingabe { width: 560rem; border: 1.5px solid transparent; outline: none; background: #fff; font-family: "statio-feld", var(--f-text); font-weight: 300; font-size: calc(16 * var(--tu)); line-height: 1.6; color: var(--braun); }
+  .eingabe::placeholder { color: rgba(43,21,17,.45); }
+  .eingabe:focus { border-color: var(--orange); }
+  .ueb-balken { height: 6rem; border-radius: 99rem; background: rgba(43,21,17,.12); overflow: hidden; }
+  .ueb-balken span { display: block; height: 100%; width: 0; background: var(--orange); border-radius: 99rem; transition: width .35s; }
+  .ueb-chips { display: flex; flex-wrap: wrap; gap: calc(6 * var(--tu)); max-height: calc(64 * var(--tu)); overflow: hidden; }
+  .ueb-chips .chip { font-size: calc(14 * var(--tu)); padding: calc(4 * var(--tu)) calc(12 * var(--tu)) calc(3 * var(--tu)); border-radius: 99rem; background: var(--salbei); white-space: nowrap; }
+  /* --- schlichter, nach prototyp: keine nummern, nur eine linie pro stufe, radio-auswahl, heller überblick --- */
+  .ck-nr { display: none; }
+  .ck-kopf { display: block; padding-bottom: calc(18 * var(--tu)); margin-bottom: calc(10 * var(--tu)); border-bottom: 1.5rem solid rgba(43,21,17,.22); }
+  .ck-titel { font-size: calc(24 * var(--tu)); }
+  .posten2 { display: grid; grid-template-columns: 104rem 1fr auto; grid-template-areas: "bild text preis" "bild wahl wahl"; column-gap: calc(22 * var(--tu)); row-gap: calc(8 * var(--tu)); align-items: start; padding: calc(14 * var(--tu)) 0; border-top: 0; }
+  .posten2__bild { grid-area: bild; width: 104rem; height: 104rem; border-radius: calc(16 * var(--tu)); background: var(--salbei-hell, #e9eadb); overflow: visible; }
+  .posten2__bild img { width: 80%; height: 80%; }
+  .posten2.ist-habe .posten2__bild img { opacity: .4; filter: grayscale(1); }
+  .posten2__text { grid-area: text; padding-top: calc(10 * var(--tu)); }
+  .posten2__name { font-size: calc(21 * var(--tu)); }
+  .posten2__rechts { display: contents; }
+  .posten2__preis { grid-area: preis; padding-top: calc(10 * var(--tu)); }
+  .wahl2 { grid-area: wahl; box-shadow: none; padding: 0; gap: calc(26 * var(--tu)); }
+  .wahl2 button { display: inline-flex; align-items: center; gap: calc(10 * var(--tu)); padding: calc(4 * var(--tu)) 0; border-radius: 0; font-size: calc(15 * var(--tu)); background: none !important; color: var(--braun) !important; }
+  .wahl2 button { font-size: 0; }
+  .wahl2 button::before { content: ""; flex: none; width: calc(20 * var(--tu)); height: calc(20 * var(--tu)); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(43,21,17,.55); transition: box-shadow .2s, background .2s; }
+  .wahl2 button::after { font-size: calc(15 * var(--tu)); }
+  .wahl2 button[data-wahl="habe"]::after { content: "habe ich"; }
+  .wahl2 button[data-wahl="brauche"]::after { content: "brauche ich"; }
+  .wahl2 button:hover::before { box-shadow: inset 0 0 0 2px var(--braun); }
+  .wahl2 button.an { font-weight: 400; }
+  .wahl2 button.an::after { font-weight: 700; }
+  .wahl2 button.an::before { box-shadow: inset 0 0 0 6rem var(--braun); }
+  .wahl2 button.an.brauche::before { box-shadow: inset 0 0 0 6rem var(--orange); }
+  /* überblick hellgrün */
+  .ck-karte { background: var(--salbei); color: var(--braun); border-radius: calc(20 * var(--tu)); }
+  .ck-karte .ck-karte__titel { color: var(--braun); }
+  .ck-karte .ck-linie { background: rgba(43,21,17,.2); }
+  .ck-karte .ueb-balken { background: rgba(43,21,17,.12); }
+  .ck-karte .ft.o6, .ck-karte .ck-paket { color: var(--braun); opacity: .7; }
+  .ck-karte .ueb-chips .chip { background: #fff; color: var(--braun); }
+  .posten2__text { padding-top: calc(6 * var(--tu)); }
+  .posten2__preis { padding-top: calc(6 * var(--tu)); }
+  .posten2 { row-gap: calc(2 * var(--tu)); padding: calc(12 * var(--tu)) 0; }
+  [data-posten="regenjacke"] .posten2__bild img, [data-posten="stirnlampe"] .posten2__bild img, [data-posten="wasserfilter"] .posten2__bild img, [data-posten="fleecejacke"] .posten2__bild img { width: 100%; max-width: none; height: 90%; align-self: end; object-position: 50% 100%; border-radius: 0 0 calc(16 * var(--tu)) calc(16 * var(--tu)); }
+  [data-posten="kompass"] .posten2__bild img { width: 100%; max-width: none; height: 86%; align-self: start; object-position: 50% 0; border-radius: calc(16 * var(--tu)) calc(16 * var(--tu)) 0 0; -webkit-mask-image: linear-gradient(270deg, transparent 18%, #000 32%); mask-image: linear-gradient(270deg, transparent 18%, #000 32%); }
+  .ck-karte { background: var(--salbei-hell); }
+  .posten2 { grid-template-rows: 1fr auto auto 1fr; grid-template-areas: "bild . ." "bild text preis" "bild wahl wahl" "bild . ."; min-height: 128rem; }
+  .posten2__text, .posten2__preis { padding-top: 0; }
+  .posten2__bild { align-self: center; }
+  .wahl2 button { gap: 0; } .wahl2 button::after { margin-left: calc(8 * var(--tu)); }
+  @media (max-width: 820px) { .posten2 { grid-template-columns: 76px 1fr auto; } .posten2__bild { width: 76px; height: 76px; } .posten2__text { padding-top: 0; } .posten2__preis { padding-top: 0; } }
+  .ck-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 30rem; }
+  .ck-intro__knoepfe { display: flex; gap: calc(16 * var(--tu)); flex: none; }
+  @media (max-width: 820px) { .ck-intro { flex-direction: column; align-items: flex-start; } .ck-intro__knoepfe { flex-wrap: wrap; } .ck-intro { margin-bottom: 24px !important; } }
+  a.posten2__name { display: block; color: inherit; } a.posten2__name:hover { text-decoration: underline; text-underline-offset: 3rem; }
+  a.posten2__bild { cursor: pointer; transition: transform .2s; } a.posten2__bild:hover { transform: translateY(-3rem); }
+  .k-danke { flex-direction: column; align-items: flex-start; gap: calc(12 * var(--tu)); background: var(--salbei); color: var(--braun); padding: 34rem 38rem 32rem; border-radius: calc(24 * var(--tu)); }
+  .k-danke.zeigen { animation: kdanke .55s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes kdanke { from { opacity: 0; transform: translateY(20rem) rotate(-2deg) scale(.96); } }
+  .k-haken { width: 64rem; height: 64rem; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .k-haken circle { stroke: var(--orange); stroke-width: 3; fill: var(--orange); }
+  .k-haken path { stroke: var(--tinte); stroke-width: 5; stroke-dasharray: 44; stroke-dashoffset: 44; }
+  .k-danke.zeigen .k-haken path { animation: khaken .5s .35s ease-out forwards; }
+  @keyframes khaken { to { stroke-dashoffset: 0; } }
+  .k-danke__titel { font-family: var(--f-text); font-weight: 700; font-size: 35rem; line-height: 32rem; letter-spacing: -3.5rem; margin-top: calc(-4 * var(--tu)); }
+  .k-danke blockquote { margin: calc(4 * var(--tu)) 0 0; padding-left: calc(14 * var(--tu)); border-left: 2rem solid var(--orange); opacity: .75; font-style: italic; }
+  .k-danke__knoepfe { display: flex; align-items: center; gap: calc(20 * var(--tu)); margin-top: calc(10 * var(--tu)); }
+  .k-danke .btn--sekundaer { background: var(--braun); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .k-danke.zeigen, .k-danke.zeigen .k-haken path { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body data-seite="einsteiger">
+<div id="nav"></div>
+
+<main class="cv" style="height:5391rem">
+
+  <section class="sec m-braun">
+    <div class="bx clip voll" data-hero="880" style="--x:0;--y:0;--w:1440;--h:880;background:#3a231e"><img class="img" src="bilder/e_hero.jpg" alt="einsteiger im dschungel" style="position:absolute;left:0;bottom:0;width:100%;height:112%;object-position:50% 100%"></div>
+  </section>
+
+  <section class="sec">
+    <div class="a ck-intro" style="--x:53;--y:1001;--w:1329">
+      <div><h2 class="stk c-schwarz nw" id="checkliste">deine checkliste</h2>
+      <p class="ft c-schwarz" data-mtext="hake ab, was du schon hast." style="margin-top:calc(12 * var(--tu));max-width:600rem">in vier schritten zeigen wir dir, was du wirklich brauchst, und lassen alles überflüssige weg. hake ab, was du schon hast.</p></div>
+      <div class="ck-intro__knoepfe"><a class="btn btn--sekundaer" href="#checkliste">checkliste starten</a>
+      <a class="btn btn--primaer" href="paketdetails.html">fertiges paket ansehen<i data-icon="pfeil"></i></a></div>
+    </div>
+    <div class="a linie nur-desktop" style="--x:37;--y:1086;--w:1365;color:var(--orange)"></div>
+    <div class="a ck-liste" id="ck-liste" style="--x:56;--y:1190;--w:780">
+      <div class="ck-stufe">
+        <div class="ck-kopf"><span class="ck-nr">01</span><div><div class="ck-zeile"><p class="ck-titel">ohne das startest du nicht</p><span class="tag b-orange c-tinte">pflicht</span></div><p class="ft o75">diese dinge sind für jede tour essenziell.</p></div></div>
+        <div class="posten2" data-posten="regenjacke"><a class="posten2__bild" href="produktdetails.html?p=regenjacke" aria-label="regenjacke ansehen"><img src="bilder/e_regenjacke.png" alt="regenjacke"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=regenjacke">regenjacke</a><p class="ft o75">bleibt bei regen trocken.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 89.90</p><div class="wahl2" role="group" aria-label="regenjacke"><button data-id="regenjacke" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="regenjacke" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="moskitonetz"><a class="posten2__bild" href="produktdetails.html?p=moskitonetz" aria-label="moskitonetz ansehen"><img src="bilder/e_moskitonetz.png" alt="moskitonetz"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=moskitonetz">moskitonetz</a><p class="ft o75">schützt vor insekten.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 89.90</p><div class="wahl2" role="group" aria-label="moskitonetz"><button data-id="moskitonetz" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="moskitonetz" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="erstehilfe"><a class="posten2__bild" href="produktdetails.html?p=erstehilfe" aria-label="erstehilfe ansehen"><img src="bilder/e_erstehilfe.png" alt="erste-hilfe-set"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=erstehilfe">erste-hilfe-set</a><p class="ft o75">für den notfall vorbereitet.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 34.90</p><div class="wahl2" role="group" aria-label="erste-hilfe-set"><button data-id="erstehilfe" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="erstehilfe" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="stirnlampe"><a class="posten2__bild" href="produktdetails.html?p=stirnlampe" aria-label="stirnlampe ansehen"><img src="bilder/e_stirnlampe.png" alt="stirnlampe"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=stirnlampe">stirnlampe</a><p class="ft o75">freie sicht, auch nachts.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 44.90</p><div class="wahl2" role="group" aria-label="stirnlampe"><button data-id="stirnlampe" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="stirnlampe" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+      </div>
+      <div class="ck-stufe">
+        <div class="ck-kopf"><span class="ck-nr">02</span><div><div class="ck-zeile"><p class="ck-titel">macht es leichter</p><span class="tag b-salbei c-tinte">empfohlen</span></div><p class="ft o75">nicht zwingend, aber du wirst froh sein, wenn du sie hast.</p></div></div>
+        <div class="posten2" data-posten="drybag"><a class="posten2__bild" href="produktdetails.html?p=drybag" aria-label="drybag ansehen"><img src="bilder/e_drybag.png" alt="dry bag"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=drybag">dry bag</a><p class="ft o75">alles bleibt trocken.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 29.90</p><div class="wahl2" role="group" aria-label="dry bag"><button data-id="drybag" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="drybag" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="kompass"><a class="posten2__bild" href="produktdetails.html?p=kompass" aria-label="kompass ansehen"><img src="bilder/e_kompass.png" alt="kompass"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=kompass">kompass</a><p class="ft o75">immer die richtige richtung.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 19.90</p><div class="wahl2" role="group" aria-label="kompass"><button data-id="kompass" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="kompass" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+      </div>
+      <div class="ck-stufe">
+        <div class="ck-kopf"><span class="ck-nr">03</span><div><div class="ck-zeile"><p class="ck-titel">kannst du später kaufen</p><span class="tag tag--kontur">später</span></div><p class="ft o75">nützlich, aber für die erste tour nicht nötig.</p></div></div>
+        <div class="posten2" data-posten="tarp"><a class="posten2__bild" href="produktdetails.html?p=tarp" aria-label="tarp ansehen"><img src="bilder/e_tarp.png" alt="tarp"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=tarp">tarp</a><p class="ft o75">schutz bei jedem wetter.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 59.40</p><div class="wahl2" role="group" aria-label="tarp"><button data-id="tarp" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="tarp" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="wasserfilter"><a class="posten2__bild" href="produktdetails.html?p=wasserfilter" aria-label="wasserfilter ansehen"><img src="bilder/e_wasserfilter.png" alt="wasserfilter"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=wasserfilter">wasserfilter</a><p class="ft o75">sauberes wasser, überall.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 55.00</p><div class="wahl2" role="group" aria-label="wasserfilter"><button data-id="wasserfilter" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="wasserfilter" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+        <div class="posten2" data-posten="fleecejacke"><a class="posten2__bild" href="produktdetails.html?p=fleecejacke" aria-label="fleecejacke ansehen"><img src="bilder/e_fleece.png" alt="fleecejacke"></a>
+          <div class="posten2__text"><a class="posten2__name" href="produktdetails.html?p=fleecejacke">fleecejacke</a><p class="ft o75">wärme für kühle momente.</p></div>
+          <div class="posten2__rechts"><p class="posten2__preis">CHF 57.30</p><div class="wahl2" role="group" aria-label="fleecejacke"><button data-id="fleecejacke" data-wahl="habe">✓&nbsp; habe ich</button><button data-id="fleecejacke" data-wahl="brauche">+&nbsp; brauche ich</button></div></div></div>
+      </div>
+    </div>
+    <p class="a stk c-orange pre nur-desktop" style="--x:560;--y:1158;transform:rotate(-5deg)">hake ab, was
+du schon hast</p>
+    <img class="pfeil nur-desktop" src="bilder/pfeil_p2.svg" alt="" style="left:506rem;top:1208rem;width:46rem;transform:rotate(195deg) scaleX(-1)">
+    <div class="a ck-spalte" id="ck-spalte" style="--x:932;--y:1190;--w:452">
+      <div class="ck-karte" id="ueberblick">
+        <p class="ck-karte__titel">dein überblick</p>
+        <div class="ueb-balken"><span id="ue-spur"></span></div>
+        <p class="ft"><b class="ck-gross" id="ue-fort">0</b>&nbsp; von 9 teilen entschieden</p>
+        <div class="ck-linie"></div>
+        <p class="h4">noch zu besorgen · <span id="ue-teile">0 teile</span></p>
+        <div class="ueb-chips" id="ue-chips"></div>
+        <div class="ck-linie"></div>
+        <div class="ck-summe"><p class="h4">summe</p><p class="ck-gross" id="ue-summe">CHF 0.00</p></div>
+        <button class="btn btn--primaer" id="ue-korb" style="width:100%;justify-content:center;white-space:normal;height:auto;min-height:calc(48 * var(--tu));padding-top:10px;padding-bottom:10px;text-align:center;line-height:1.15">fehlende teile in den warenkorb</button>
+        <p class="ck-fertig" id="ck-fertig">bereit für den dschungel!</p>
+        <a class="ft o75 ck-paket" href="paketdetails.html">oder alles als einsteiger-paket für CHF 184.00 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec m-braun" id="paket">
+    <div class="bx b-braun" style="--x:0;--y:2770;--w:1440;--h:520"></div>
+    <img class="a fit" src="bilder/e_paket.png" alt="einsteiger-paket" style="--x:120;--y:2820;--w:500;--h:420">
+    <p class="a h4 c-salbei nw" style="--x:716;--y:2872">das einsteiger-paket</p>
+    <h2 class="a ue c-orange nw" style="--x:716;--y:2905">lieber alles<br>auf einmal?</h2>
+    <p class="a h3 c-weiss nur-mobil" style="--x:716;--y:3051">CHF 184.00</p>
+    <a class="a bew-kurz c-weiss" href="paketdetails.html#bewertungen" style="--x:716;--y:3050"><span data-sterne="5"></span><span class="h4">4.8</span><span class="ft">· 34 bewertungen</span></a>
+    <p class="a ft c-weiss" data-mtext="" style="--x:716;--y:3080;--w:560">alle pflicht- und empfohlenen teile, von profis zusammengestellt.</p>
+    <div class="a" style="--x:716;--y:3136;display:flex;align-items:center;gap:calc(22 * var(--tu))"><a class="btn btn--sekundaer" href="paketdetails.html">paket ansehen<i data-icon="pfeil"></i></a><p class="h3 c-weiss nw nur-desktop-i">CHF 184.00</p></div>
+    <p class="a stk c-braun pre" style="--x:96;--y:3372;transform:rotate(-4deg)">5 teile
+in einem</p>
+    <img class="pfeil" src="bilder/pfeil_p9.svg" alt="" style="left:215rem;top:3318rem;width:70rem">
+  </section>
+
+  <section class="sec m-salbei">
+    <div class="bx b-salbei" style="--x:0;--y:3530;--w:1440;--h:533"></div>
+    <h2 class="a ue c-braun nw" style="--x:56;--y:3650">das sagen andere<br>einsteiger</h2>
+    <a class="a btn btn--kontur" href="bewertung.html" style="--x:1142;--y:3740">alle bewertungen<i data-icon="pfeil"></i></a>
+    <div class="m-reihe">
+      <div class="a bew" style="--x:56;--y:3858;--w:308"><span data-sterne="5"></span><p class="h4">„ich wusste nicht, wo ich anfangen soll. die liste hat mir alles abgenommen.“</p><p class="ft">alessandro, 32 jahre</p></div>
+      <div class="a bew" style="--x:396;--y:3858;--w:308"><span data-sterne="5"></span><p class="h4">„endlich verständlich erklärt.“</p><p class="ft">mia, 19 jahre</p></div>
+      <div class="a bew" style="--x:736;--y:3858;--w:308"><span data-sterne="5"></span><p class="h4">„die checkliste hat meine planung viel einfacher gemacht.“</p><p class="ft">silvio, 26 jahre</p></div>
+      <div class="a bew" style="--x:1076;--y:3858;--w:308"><span data-sterne="4"></span><p class="h4">„alles enthalten, was man braucht.“</p><p class="ft">deborah, 51 jahre</p></div>
+      <a class="bew m-mehrkarte nur-mobil" href="paketdetails.html#bewertungen">mehr bewertungen<i data-icon="pfeil"></i></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="a ue c-braun nw" style="--x:56;--y:4193">häufige<br>fragen</h2>
+    <div class="a faq" style="--x:556;--y:4193">
+      <details open><summary><span class="h4">01</span><span class="h3">wie viel gepäck ist realistisch?</span><i></i></summary><p class="ft o75">für einen anfänger sollte das gepäck möglichst auf das wesentliche beschränkt sein. etwa 10–15 kg sind für eine mehrtägige dschungeltour realistisch.</p></details>
+      <details><summary><span class="h4">02</span><span class="h3">was, wenn mir etwas nicht passt?</span><i></i></summary><p class="ft o75">kein problem: ausrüstung kannst du innert 30 tagen kostenlos umtauschen oder zurückgeben. fundstücke sind davon ausgenommen.</p></details>
+      <details><summary><span class="h4">03</span><span class="h3">brauche ich das wirklich alles?</span><i></i></summary><p class="ft o75">nein. starte mit den pflicht-teilen aus stufe 01 – alles andere kannst du nach und nach ergänzen, wenn du merkst, was dir fehlt.</p></details>
+    </div>
+  </section>
+
+  <section class="sec m-braun" id="kontakt" data-m="spalten">
+    <div class="bx b-braun" style="--x:0;--y:4753;--w:1440;--h:638"></div>
+    <img class="a img m-weg" src="bilder/e_team.png" alt="unser team" style="--x:47;--y:4826;--w:241;--h:241;border-radius:50%">
+    <h2 class="a ue c-orange nw" style="--x:56;--y:5098">schreib uns.</h2>
+    <p class="a ft c-weiss nw" data-mtext="" style="--x:56;--y:5186">wir helfen bei deiner ersten packliste.</p>
+    <form id="kontakt-form" style="display:contents">
+      <label class="a h4 c-salbei" for="k-mail" style="--x:824;--y:4867">e-mail</label>
+      <input class="a eingabe" id="k-mail" type="email" required placeholder="name@beispiel.ch" style="--x:824;--y:4899;height:calc(54 * var(--tu));border-radius:999rem;padding:0 calc(24 * var(--tu))">
+      <label class="a h4 c-salbei" for="k-frage" style="--x:824;--y:4970">deine frage</label>
+      <textarea class="a eingabe" id="k-frage" required placeholder="was möchtest du wissen?" style="--x:824;--y:4997;height:180rem;border-radius:calc(24 * var(--tu));padding:calc(16 * var(--tu)) calc(24 * var(--tu));resize:none"></textarea>
+      <button class="a btn btn--primaer" type="submit" style="--x:824;--y:5193">senden</button>
+    </form>
+    <div class="a k-danke" id="k-danke" style="--x:824;--y:4867;--w:560;display:none" aria-live="polite">
+      <svg class="k-haken" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+      <p class="h4 c-orange">nachricht unterwegs</p>
+      <p class="k-danke__titel">danke, wir melden uns!</p>
+      <p class="ft">unser team antwortet dir innert 24 stunden an <b id="k-danke-mail"></b>.</p>
+      <blockquote class="ft" id="k-danke-frage"></blockquote>
+      <div class="k-danke__knoepfe"><a class="btn btn--sekundaer" href="#checkliste">zur checkliste<i data-icon="pfeil"></i></a><button class="ft unterstr" type="button" id="k-neu">weitere frage stellen</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script>
+const wahl = {};
+function aktualisieren() {
+  const ent = Object.keys(wahl).length, br = Object.keys(wahl).filter(i => wahl[i] === "brauche");
+  document.getElementById("ue-fort").textContent = ent;
+  document.getElementById("ue-spur").style.width = ent / 9 * 100 + "%";
+  document.getElementById("ue-teile").textContent = br.length + (br.length === 1 ? " teil" : " teile");
+  document.getElementById("ue-summe").textContent = chf(br.reduce((s, i) => s + PRODUKTE[i].preis, 0));
+  document.getElementById("ue-chips").innerHTML = br.length ? br.map(i => `<span class="chip" data-weg="${i}">${PRODUKTE[i].name} ×</span>`).join("") : '<span class="ft o6">noch nichts ausgewählt</span>';
+  document.getElementById("ueberblick").classList.toggle("fertig", ent === 9);
+  document.getElementById("ck-fertig").textContent = br.length ? "alles entschieden – jetzt nur noch einpacken!" : "bereit für den dschungel!";
+  document.querySelectorAll(".posten2").forEach(p => { const w = wahl[p.dataset.posten]; p.classList.toggle("ist-habe", w === "habe"); p.classList.toggle("ist-brauche", w === "brauche");
+    p.querySelectorAll("[data-wahl]").forEach(x => x.classList.toggle("an", w === x.dataset.wahl)); });
+}
+function seiteStart() {
+  document.addEventListener("click", e => { const c = e.target.closest("[data-weg]"); if (c) { delete wahl[c.dataset.weg]; aktualisieren(); return; } const b = e.target.closest("[data-wahl]"); if (!b) return;
+    const id = b.dataset.id; if (wahl[id] === b.dataset.wahl) delete wahl[id]; else wahl[id] = b.dataset.wahl; aktualisieren(); });
+  document.querySelectorAll('[data-wahl="brauche"]').forEach(b => b.classList.add("brauche"));
+  document.getElementById("ue-korb").onclick = () => { const br = Object.keys(wahl).filter(i => wahl[i] === "brauche");
+    if (!br.length) { toast("markiere zuerst bei den teilen «brauche ich»."); return; }
+    br.forEach(i => Korb.add(i)); oeffne("korb"); };
+  document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".faq details").forEach(x => { if (x !== d) x.open = false; }); }));
+  const kForm = document.getElementById("kontakt-form"), kDanke = document.getElementById("k-danke");
+  kForm.onsubmit = e => { e.preventDefault();
+    document.getElementById("k-danke-mail").textContent = document.getElementById("k-mail").value;
+    const fr = document.getElementById("k-frage").value.trim(); document.getElementById("k-danke-frage").textContent = "«" + (fr.length > 120 ? fr.slice(0, 118) + "…" : fr) + "»";
+    kForm.querySelectorAll("input,textarea,button,label").forEach(x => x.style.display = "none");
+    kDanke.style.display = "flex"; kDanke.classList.remove("zeigen"); void kDanke.offsetWidth; kDanke.classList.add("zeigen"); };
+  document.getElementById("k-neu").onclick = () => { kDanke.style.display = "none"; kForm.reset(); kForm.querySelectorAll("input,textarea,button,label").forEach(x => x.style.display = ""); document.getElementById("k-frage").focus(); };
+  aktualisieren();
+  // spalte rechts so hoch wie die liste, damit die karte beim scrollen mitläuft
+  const hoehe = () => { const l = document.getElementById("ck-liste"); document.getElementById("ck-spalte").style.height = l.offsetHeight + "px"; };
+  const karte = document.getElementById("ueberblick"), spalte = document.getElementById("ck-spalte");
+  // überblick gleitet weich hinterher und dreht sich dabei sanft in 3d – je schneller man scrollt, desto mehr
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pos = null, kippX = 0, kippZ = 0, t0 = performance.now();
+  const ziel = () => { const r = spalte.getBoundingClientRect(), max = spalte.offsetHeight - karte.offsetHeight; return Math.max(0, Math.min(max, 110 * innerWidth / 1440 - r.top)); };
+  karte.style.transformOrigin = "50% 30%";
+  (function schritt(t) {
+    const dt = Math.min(64, t - t0); t0 = t;
+    if (innerWidth <= 820) { karte.style.transform = ""; pos = null; requestAnimationFrame(schritt); return; }
+    const z = ziel();
+    if (pos === null || ruhig) pos = z;
+    const alt = pos;
+    pos += (z - pos) * (1 - Math.exp(-dt / 35));            // weiches nachgleiten, ohne ruckeln
+    const v = dt ? (pos - alt) / dt : 0;                      // px pro ms
+    const zielX = ruhig ? 0 : Math.max(-14, Math.min(14, -v * 9)), zielZ = ruhig ? 0 : Math.max(-4, Math.min(4, v * 2.6));
+    const f = 1 - Math.exp(-dt / 120);
+    kippX += (zielX - kippX) * f; kippZ += (zielZ - kippZ) * f;
+    karte.style.transform = `translateY(${pos.toFixed(2)}px) perspective(1200px) rotateX(${kippX.toFixed(2)}deg) rotateZ(${kippZ.toFixed(2)}deg)`;
+    requestAnimationFrame(schritt);
+  })(t0);
+  // bei jeder auswahl hüpft die karte kurz
+  document.getElementById("ck-liste").addEventListener("click", e => { if (!e.target.closest("[data-wahl]") || ruhig) return;
+    karte.animate([{ scale: 1 }, { scale: 1.03 }, { scale: 1 }], { duration: 320, easing: "cubic-bezier(.3,1.6,.5,1)" }); });
+  hoehe(); addEventListener("resize", hoehe); document.fonts && document.fonts.ready.then(hoehe);
+}
+</script>
+</body>
+</html>

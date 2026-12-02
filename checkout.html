@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checkout – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+<style>
+  body { background: #fff; }
+  /* checkout: etwas grösser, damit formular und navigation gut lesbar sind */
+  main.co { --tu: min(calc(100vw / 1440), 1.25px); }
+  .nav-weiss { height: 80rem !important; }
+  .zusammen .ft { font-size: calc(18 * var(--tu)); line-height: 1.3; }
+  .zusammen .h4 { font-size: calc(21 * var(--tu)); }
+  .zusammen .zeile { margin-top: calc(12 * var(--tu)); }
+  .zusammen .sicher { font-size: calc(17 * var(--tu)); }
+  .nav-weiss { position: absolute; left: 0; top: 0; width: 100%; height: 80rem; background: #fff; z-index: 1; border-bottom: 1px solid rgba(43,21,17,.08); }
+  .lauf2 { position: absolute; left: 0; top: 80rem; width: 100%; height: calc(50 * var(--tu)); background: var(--orange); color: var(--tinte); overflow: hidden; display: flex; align-items: center; }
+  .lauf2 .lauf__spur { gap: calc(44 * var(--tu)); animation-duration: 45s; font-size: calc(20 * var(--tu)); line-height: 1.3; }
+  .lauf2 span { flex: none; }
+
+  .co { padding: calc(80rem + 50 * var(--tu) + 48 * var(--tu)) 56rem calc(120 * var(--tu)); }
+  .co__kopf { display: flex; flex-direction: column; gap: calc(14 * var(--tu)); margin-bottom: calc(48 * var(--tu)); }
+  .co__kopf a { display: inline-flex; align-items: center; gap: calc(10 * var(--tu)); opacity: .75; }
+  .co__kopf a:hover { opacity: 1; }
+  .co__raster { display: grid; grid-template-columns: minmax(0, 720rem) 520rem; justify-content: space-between; gap: 96rem; align-items: start; }
+
+  .schritt { padding: calc(36 * var(--tu)) 0; border-top: 1.5px solid rgba(43,21,17,.15); }
+  .schritt:first-child { border-top: 0; padding-top: 0; }
+  .schritt__kopf { display: flex; align-items: baseline; gap: calc(14 * var(--tu)); margin-bottom: calc(24 * var(--tu)); }
+  .schritt__nr { font-family: var(--f-kopf); font-weight: 800; font-size: calc(16 * var(--tu)); color: var(--orange); }
+  .schritt__titel { font-family: var(--f-kopf); font-weight: 800; font-size: calc(32 * var(--tu)); letter-spacing: calc(-1.2 * var(--tu)); line-height: 1.1; }
+  .schritt__zusatz { font-size: calc(16 * var(--tu)); opacity: .75; }
+
+  .raster2 { display: grid; grid-template-columns: 1fr 1fr; max-width: 680rem; gap: calc(16 * var(--tu)); }
+  .raster2 .s2 { grid-column: span 2; }
+  .r-4-1 { display: grid; grid-template-columns: 4fr 1fr; gap: calc(16 * var(--tu)); }
+  .r-1-3 { display: grid; grid-template-columns: 1fr 2fr; gap: calc(16 * var(--tu)); }
+  .feld span { font-size: calc(16 * var(--tu)); margin-bottom: calc(6 * var(--tu)); color: rgba(43,21,17,.85); font-weight: 400; }
+  .feld input, .feld textarea { max-width: 680rem; height: calc(52 * var(--tu)); line-height: 1.6; padding: 0 calc(20 * var(--tu)); color: var(--braun); background: #fff; border: 1.5px solid rgba(43,21,17,.2); font-weight: 400; }
+  .feld input::placeholder, .feld textarea::placeholder { color: rgba(43,21,17,.5); }
+  .feld input:hover, .feld textarea:hover { border-color: rgba(43,21,17,.4); }
+  .feld textarea { line-height: 1.4; max-width: 680rem; height: calc(110 * var(--tu)); padding: calc(14 * var(--tu)) calc(20 * var(--tu)); border-radius: calc(16 * var(--tu)); }
+  .feld input.fehler { border-color: var(--orange); background: #FFF4F2; }
+
+  .optionen-l { display: flex; flex-direction: column; gap: calc(10 * var(--tu)); max-width: 680rem; }
+  .opt-k { display: flex; align-items: center; gap: calc(16 * var(--tu)); min-height: calc(60 * var(--tu)); padding: calc(12 * var(--tu)) calc(20 * var(--tu)); border-radius: calc(14 * var(--tu)); box-shadow: inset 0 0 0 1.5px rgba(43,21,17,.2); cursor: pointer; transition: background .15s, box-shadow .15s; }
+  .opt-k:hover { box-shadow: inset 0 0 0 1.5px rgba(43,21,17,.45); }
+  .opt-k.an { background: var(--salbei-hell); box-shadow: inset 0 0 0 2px var(--braun); }
+  .opt-k i { flex: none; width: calc(20 * var(--tu)); height: calc(20 * var(--tu)); border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(43,21,17,.45); display: grid; place-items: center; }
+  .opt-k.an i { box-shadow: inset 0 0 0 1.5px var(--braun); }
+  .opt-k.an i::after { content: ""; width: calc(10 * var(--tu)); height: calc(10 * var(--tu)); border-radius: 50%; background: var(--orange); }
+  .opt-k .titel { display: flex; flex-direction: column; gap: calc(2 * var(--tu)); }
+  .opt-k .titel small { font-size: calc(16 * var(--tu)); opacity: .75; }
+  .opt-k .preis { margin-left: auto; }
+  .karte-felder { display: none; padding: calc(20 * var(--tu)); margin-top: calc(-4 * var(--tu)); border-radius: 0 0 calc(14 * var(--tu)) calc(14 * var(--tu)); background: var(--salbei-hell); }
+  .karte-felder.zeigen { display: block; }
+  .opt-k.an.mit-feldern { border-radius: calc(14 * var(--tu)) calc(14 * var(--tu)) 0 0; }
+  .hinweis { font-size: calc(16 * var(--tu)); opacity: .8; margin-top: calc(12 * var(--tu)); }
+
+  .klima { max-width: 680rem; display: flex; gap: calc(18 * var(--tu)); align-items: center; padding: calc(18 * var(--tu)) calc(20 * var(--tu)); border-radius: calc(14 * var(--tu)); background: var(--salbei); cursor: pointer; }
+  .schalter { position: relative; flex: none; width: calc(48 * var(--tu)); height: calc(28 * var(--tu)); border-radius: 99px; background: rgba(43,21,17,.25); transition: background .2s; }
+  .schalter::after { content: ""; position: absolute; top: calc(3 * var(--tu)); left: calc(3 * var(--tu)); width: calc(22 * var(--tu)); height: calc(22 * var(--tu)); border-radius: 50%; background: #fff; transition: transform .2s; }
+  .klima.an .schalter { background: var(--orange); }
+  .klima.an .schalter::after { transform: translateX(calc(20 * var(--tu))); }
+  .check i { width: calc(22 * var(--tu)); height: calc(22 * var(--tu)); border-radius: calc(5 * var(--tu)); }
+  .check i svg { width: calc(13 * var(--tu)); height: calc(13 * var(--tu)); }
+
+  .abschluss { max-width: 680rem; margin-top: calc(28 * var(--tu)); display: flex; flex-direction: column; gap: calc(18 * var(--tu)); }
+  #kaufen { width: 100%; height: calc(56 * var(--tu)); font-size: calc(20 * var(--tu)); }
+  #kaufen[disabled] { opacity: .4; pointer-events: none; }
+  #fehler { display: none; }
+
+  .zusammen { position: sticky; top: calc(80rem + 50 * var(--tu) + 24 * var(--tu)); background: var(--braun); color: #fff; padding: calc(32 * var(--tu)); }
+  .zusammen__kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(24 * var(--tu)); }
+  .zusammen__kopf .h3 { font-size: calc(30 * var(--tu)); letter-spacing: calc(-1 * var(--tu)); }
+  .bearbeiten { height: calc(34 * var(--tu)); padding: 0 calc(14 * var(--tu)); border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(209,211,179,.6); color: var(--salbei); font-size: calc(16 * var(--tu)); }
+  .bearbeiten:hover { background: rgba(209,211,179,.12); }
+  .posten3 { display: grid; grid-template-columns: calc(76 * var(--tu)) 1fr auto; gap: calc(16 * var(--tu)); align-items: center; padding: calc(14 * var(--tu)) 0; }
+  .posten3__bild { position: relative; width: calc(76 * var(--tu)); height: calc(76 * var(--tu)); background: #fff; border-radius: calc(12 * var(--tu)); }
+  .posten3__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+  .posten3__bild img.foto { object-fit: cover; }
+  .posten3__bild b { position: absolute; right: calc(-7 * var(--tu)); top: calc(-7 * var(--tu)); min-width: calc(22 * var(--tu)); height: calc(22 * var(--tu)); border-radius: 99px; background: var(--orange); color: var(--tinte); font-weight: 400; font-size: calc(13 * var(--tu)); display: grid; place-items: center; }
+  .trenn { height: 1.5px; background: rgba(209,211,179,.25); margin: calc(18 * var(--tu)) 0; }
+  .code { display: flex; gap: calc(10 * var(--tu)); }
+  #gc { line-height: 1.6; flex: 1; height: calc(52 * var(--tu)); border-radius: 99px; border: 1.5px solid rgba(209,211,179,.35); background: rgba(255,255,255,.06); color: #fff; padding: 0 calc(20 * var(--tu)); font-size: calc(17 * var(--tu)); outline: none; }
+  #gc::placeholder { color: rgba(209,211,179,.85); }
+  #gc-knopf { height: calc(52 * var(--tu)); }
+  .zeile { display: flex; justify-content: space-between; margin-top: calc(10 * var(--tu)); }
+  .zeile .ft:first-child { color: var(--salbei); }
+  .balken { height: calc(6 * var(--tu)); border-radius: 99px; background: rgba(209,211,179,.2); margin-top: calc(8 * var(--tu)); overflow: hidden; }
+  .balken span { display: block; height: 100%; background: var(--orange); border-radius: 99px; transition: width .3s; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; }
+  .total .h2 { font-size: calc(36 * var(--tu)); letter-spacing: calc(-1.4 * var(--tu)); }
+  .sicher { display: flex; gap: calc(10 * var(--tu)); align-items: center; margin-top: calc(18 * var(--tu)); color: var(--salbei); font-size: calc(16 * var(--tu)); }
+  @media (max-width: 820px) {
+    #korb-box.zusammen { width: auto !important; margin: 0 -20px !important; padding: 32px 20px; border-radius: 0; }
+    .posten3 { grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+    .posten3__bild { width: 60px; height: 60px; grid-row: span 2; }
+    .posten3 > p.nw { grid-column: 2; font-weight: 700; }
+    .total .h2 { font-size: 28px; white-space: nowrap; }
+    .zeile { gap: 12px; } .zeile .ft:last-child { text-align: right; }
+    .klima, .klima .ft { text-align: left !important; }
+    #gc-knopf { flex: none; }
+  }
+  @media (max-width: 820px) { .code input { min-width: 0; flex: 1; } .co { padding: 130px 20px 60px; } .co__raster { grid-template-columns: minmax(0, 1fr); gap: 40px; } .zusammen { position: static; } .raster2, .r-4-1, .r-1-3 { grid-template-columns: minmax(0, 1fr); } .raster2 .s2 { grid-column: auto; } }
+  .auswahl--feld { width: 100%; }
+  .auswahl--feld .auswahl__knopf { width: 100%; height: calc(52 * var(--tu)); justify-content: space-between; padding: 0 calc(20 * var(--tu)); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(43,21,17,.2); font-size: calc(17 * var(--tu)); max-width: 680rem; }
+  .auswahl--feld .auswahl__liste { left: 0; right: 0; max-height: calc(280 * var(--tu)); overflow-y: auto; z-index: 20; }
+</style>
+</head>
+<body data-seite="checkout" data-nav="dunkel">
+<div class="nav-weiss nur-desktop"></div>
+<div id="nav"></div>
+<div class="lauf2"><div class="lauf__spur ft"></div></div>
+
+<main class="co">
+  <div class="co__kopf">
+    <a class="ft" href="javascript:history.back()"><span class="svg-wrap" data-icon="zurueck" style="width:calc(10 * var(--tu));height:calc(9 * var(--tu))"></span>zurück</a>
+    <h1 class="ue c-braun">checkout</h1>
+  </div>
+
+  <div class="co__raster">
+    <form id="co" novalidate>
+      <section class="schritt">
+        <div class="schritt__kopf"><span class="schritt__nr">01</span><h2 class="schritt__titel">lieferadresse</h2></div>
+        <div class="raster2">
+          <label class="feld s2"><span>e-mail</span><input name="mail" type="email" placeholder="name@beispiel.ch" autocomplete="email" required></label>
+          <label class="feld"><span>vorname</span><input name="vorname" placeholder="max" autocomplete="given-name" required></label>
+          <label class="feld"><span>nachname</span><input name="nachname" placeholder="muster" autocomplete="family-name" required></label>
+          <div class="s2 r-4-1"><label class="feld"><span>strasse</span><input name="str" placeholder="musterstrasse" required></label><label class="feld"><span>nr.</span><input name="nr" placeholder="12" required></label></div>
+          <div class="s2 r-1-3"><label class="feld"><span>plz</span><input name="plz" placeholder="8000" pattern="[0-9]{4}" inputmode="numeric" required></label><label class="feld"><span>ort</span><input name="ort" placeholder="zürich" required></label></div>
+          <div class="feld s2"><span>land</span><input type="hidden" name="land" id="land" value="schweiz"><div class="auswahl auswahl--feld" id="land-wahl" data-optionen="schweiz:schweiz|deutschland:deutschland|österreich:österreich|liechtenstein:liechtenstein|frankreich:frankreich|italien:italien|spanien:spanien|portugal:portugal|niederlande:niederlande|belgien:belgien|luxemburg:luxemburg|dänemark:dänemark|schweden:schweden|norwegen:norwegen|finnland:finnland|polen:polen|tschechien:tschechien|irland:irland|grossbritannien:grossbritannien|griechenland:griechenland"></div></div>
+        </div>
+      </section>
+
+      <section class="schritt">
+        <div class="schritt__kopf"><span class="schritt__nr">02</span><h2 class="schritt__titel">versandart</h2></div>
+        <div class="optionen-l" data-gruppe="versand">
+          <label class="opt-k" data-wert="6.90" data-tage="5" data-text="voraussichtliche lieferung bis"><i></i><span class="titel"><span class="ft">standard</span><small>3 bis 5 werktage</small></span><span class="ft preis">CHF 6.90</span></label>
+          <label class="opt-k" data-wert="16.90" data-tage="2" data-text="voraussichtliche lieferung bis"><i></i><span class="titel"><span class="ft">express</span><small>1 bis 2 werktage</small></span><span class="ft preis">CHF 16.90</span></label>
+          <label class="opt-k" data-wert="0" data-tage="2" data-text="abholbereit im stützpunkt ab"><i></i><span class="titel"><span class="ft">abholung</span><small>im stützpunkt, ab 2&nbsp;tagen</small></span><span class="ft preis">kostenlos</span></label>
+        </div>
+        <p class="hinweis" id="lieferung">wähle eine versandart.</p>
+      </section>
+
+      <section class="schritt">
+        <div class="schritt__kopf"><span class="schritt__nr">03</span><h2 class="schritt__titel">zahlungsmethode</h2></div>
+        <div class="optionen-l" data-gruppe="zahlung">
+          <div>
+            <label class="opt-k mit-feldern" data-wert="karte"><i></i><span class="ft">kreditkarte</span><span class="ft preis o75">visa · mastercard</span></label>
+            <div class="karte-felder" id="karte-felder">
+              <div class="raster2">
+                <label class="feld s2"><span>kartennummer</span><input name="karte" placeholder="0000 0000 0000 0000" inputmode="numeric"></label>
+                <label class="feld"><span>ablaufdatum</span><input name="ablauf" placeholder="mm/jj"></label>
+                <label class="feld"><span>prüfnummer (cvc)</span><input name="cvc" placeholder="123" inputmode="numeric"></label>
+                <label class="feld s2"><span>name auf der karte</span><input name="kname" placeholder="max muster"></label>
+                <label class="check s2"><i data-icon="haken"></i><span class="ft" style="margin-top:calc(3 * var(--tu))">dieselbe rechnungsadresse wie lieferadresse verwenden</span></label>
+              </div>
+            </div>
+          </div>
+          <label class="opt-k" data-wert="twint"><i></i><span class="ft">twint</span></label>
+          <div>
+            <label class="opt-k mit-feldern" data-wert="rechnung"><i></i><span class="ft">rechnung</span><span class="ft preis o75">zahlbar innert 30 tagen</span></label>
+            <div class="karte-felder" id="rechnung-felder">
+              <div class="raster2">
+                <label class="check s2 an"><i data-icon="haken"></i><span class="ft" style="margin-top:calc(3 * var(--tu))">gleiche rechnungsadresse wie lieferadresse verwenden</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="schritt">
+        <div class="schritt__kopf"><span class="schritt__nr">04</span><h2 class="schritt__titel">klimabeitrag</h2><span class="schritt__zusatz">(freiwillig)</span></div>
+        <div class="klima" id="klima-box" role="switch" aria-checked="false" tabindex="0"><span class="schalter"></span>
+          <span class="ft">ich möchte mit meinem einkauf bei statio einen freiwilligen klimabeitrag von CHF 0.25 leisten und damit projekte zum schutz unserer natur unterstützen.</span></div>
+      </section>
+
+      <section class="schritt">
+        <div class="schritt__kopf"><span class="schritt__nr">05</span><h2 class="schritt__titel">bestellnotiz</h2><span class="schritt__zusatz">(optional)</span></div>
+        <label class="feld"><textarea name="notiz" placeholder="z. b. abstellort oder wunschtermin"></textarea></label>
+        <div class="abschluss">
+          <label class="check" id="agb"><i data-icon="haken"></i><span class="ft" style="margin-top:calc(3 * var(--tu))">ich akzeptiere die allgemeinen geschäftsbedingungen und die datenschutzerklärung.</span></label>
+          <button class="btn btn--primaer" id="kaufen" type="submit">jetzt kaufen</button>
+          <p class="ft c-orange" id="fehler"></p>
+        </div>
+      </section>
+    </form>
+
+    <aside class="zusammen" id="korb-box">
+      <div class="zusammen__kopf"><h2 class="h3">dein warenkorb</h2><button class="bearbeiten" type="button" data-korb-oeffnen>bearbeiten</button></div>
+      <div id="co-liste"></div>
+      <div class="trenn"></div>
+      <div class="code"><input id="gc" placeholder="geschenkcode" aria-label="geschenkcode"><button class="btn btn--sekundaer" type="button" id="gc-knopf">anwenden</button></div>
+      <div class="trenn"></div>
+      <div class="zeile"><span class="ft">zwischensumme</span><span class="ft" id="co-zw"></span></div>
+      <div class="zeile"><span class="ft">versand</span><span class="ft" id="co-vs"></span></div>
+      <div class="zeile" id="co-kl-z" style="display:none"><span class="ft">klimabeitrag</span><span class="ft">CHF 0.25</span></div>
+      <div class="zeile" id="co-rabatt-z" style="display:none"><span class="ft">geschenkcode (10 %)</span><span class="ft" id="co-rabatt"></span></div>
+      <p class="ft c-orange" id="co-gratis" style="margin-top:calc(16 * var(--tu))"></p>
+      <div class="balken"><span id="co-balken"></span></div>
+      <div class="trenn"></div>
+      <div class="total"><span class="h2">total</span><span class="h2 c-orange" id="co-total"></span></div>
+      <p class="sicher">sichere bezahlung · 30 tage rückgaberecht</p>
+    </aside>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script>
+let rabatt = 0, versand = null, zahlung = null;
+function rechnen() {
+  const k = Korb.get(), ids = Object.keys(k);
+  document.getElementById("co-liste").innerHTML = ids.length ? ids.map(id => { const p = PRODUKTE[id]; return `
+    <div class="posten3"><div class="posten3__bild"><img src="${p.bild}" alt=""${/\.jpe?g$/.test(p.bild) ? ' class="foto"' : ""}><b>${k[id]}</b></div>
+    <div><p class="h4">${p.name}</p><p class="ft c-salbei" style="margin-top:calc(4 * var(--tu));font-size:calc(17 * var(--tu))">${id === "regenjacke" ? "grösse S · orange" : p.text}</p></div><p class="ft nw">${chf(p.preis * k[id])}</p></div>`; }).join("")
+    : '<p class="ft">dein warenkorb ist leer. <a href="ausruestung.html" style="text-decoration:underline">zur ausrüstung</a></p>';
+  const zw = Korb.summe();
+  let vs = versand === null ? 0 : +versand;
+  if (zw >= GRATIS_AB && vs === 6.90) vs = 0;
+  const kl = document.getElementById("klima-box").classList.contains("an") ? 0.25 : 0;
+  document.getElementById("co-zw").textContent = chf(zw);
+  document.getElementById("co-vs").textContent = versand === null ? "wähle eine versandart" : vs ? chf(vs) : "kostenlos";
+  document.getElementById("co-kl-z").style.display = kl ? "" : "none";
+  document.getElementById("co-gratis").textContent = zw < GRATIS_AB ? `noch ${chf(GRATIS_AB - zw)} bis gratisversand` : "gratisversand erreicht";
+  document.getElementById("co-balken").style.width = Math.min(100, zw / GRATIS_AB * 100) + "%";
+  document.getElementById("co-rabatt-z").style.display = rabatt ? "" : "none";
+  document.getElementById("co-rabatt").textContent = "– " + chf(rabatt);
+  const total = Math.max(0, zw + vs + kl - rabatt);
+  document.getElementById("co-total").textContent = chf(total);
+  const kb = document.getElementById("kaufen"); kb.innerHTML = "jetzt kaufen · " + chf(total) + ICON.pfeil;
+  kb.disabled = !ids.length;
+  return total;
+}
+function wahl(gruppe, nach) {
+  document.querySelectorAll(`[data-gruppe=${gruppe}] .opt-k`).forEach(o => o.onclick = e => {
+    e.preventDefault();
+    document.querySelectorAll(`[data-gruppe=${gruppe}] .opt-k`).forEach(x => x.classList.toggle("an", x === o));
+    nach(o.dataset.wert, o);
+  });
+}
+function seiteStart() {
+  document.getElementById("land-wahl").addEventListener("wahl", e => document.getElementById("land").value = e.detail);
+  document.querySelector(".lauf2 .lauf__spur").innerHTML = Array(16).fill('<span>gratis versand ab CHF 330</span><span>✦</span>').join("");
+  rechnen();
+  const altRender = Korb.render; Korb.render = () => { altRender(); rechnen(); };
+  wahl("versand", (w, o) => { versand = w;
+    const d = new Date(); let n = +o.dataset.tage; while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; }
+    document.getElementById("lieferung").textContent = o.dataset.text + " " + d.toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long" }).toLowerCase() + "."; rechnen(); });
+  wahl("zahlung", w => { zahlung = w; document.getElementById("karte-felder").classList.toggle("zeigen", w === "karte"); document.getElementById("rechnung-felder").classList.toggle("zeigen", w === "rechnung");
+    document.querySelectorAll("#karte-felder input").forEach(i => i.required = w === "karte"); });
+  document.querySelectorAll(".check").forEach(c => c.onclick = e => { e.preventDefault(); c.classList.toggle("an"); });
+  const kl = document.getElementById("klima-box");
+  const klUm = () => { kl.classList.toggle("an"); kl.setAttribute("aria-checked", kl.classList.contains("an")); rechnen(); };
+  kl.onclick = klUm; kl.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); klUm(); } };
+  document.getElementById("gc-knopf").onclick = () => { const c = document.getElementById("gc").value.trim().toLowerCase();
+    if (c === "expedition10" || c === "statio" || c === "ki986klvp") { rabatt = Math.round(Korb.summe() * (c === "ki986klvp" ? .12 : .1) * 100) / 100; toast("geschenkcode angewendet."); } else toast("dieser code ist leider ungültig."); rechnen(); };
+  document.getElementById("co").onsubmit = e => { e.preventDefault(); const f = e.target;
+    const leer = [...f.querySelectorAll("input[required]")].filter(i => !i.value.trim() || !i.checkValidity());
+    f.querySelectorAll("input").forEach(i => i.classList.toggle("fehler", leer.includes(i)));
+    const fehler = [];
+    if (leer.length) fehler.push("bitte fülle alle markierten felder aus");
+    if (versand === null) fehler.push("wähle eine versandart");
+    if (zahlung === null) fehler.push("wähle eine zahlungsmethode");
+    if (!document.getElementById("agb").classList.contains("an")) fehler.push("bestätige die agb");
+    const fe = document.getElementById("fehler");
+    if (fehler.length) { fe.style.display = "block"; fe.textContent = fehler.join(" · ") + "."; if (leer[0]) leer[0].focus(); return; }
+    speicher.schreiben("statio-bestellung", { total: rechnen(), adresse: `${f.str.value.toLowerCase()} ${f.nr.value}, ${f.plz.value} ${f.ort.value.toLowerCase()}`, mail: f.mail.value, versand });
+    Korb.set({}); location.href = "bestellbestaetigung.html"; };
+  document.querySelectorAll("#co input").forEach(i => i.addEventListener("input", () => i.classList.remove("fehler")));
+}
+</script>
+<script>
+/* handy: warenkorb-übersicht direkt vor den kauf-knopf */
+if (innerWidth <= 820) { const k = document.getElementById("korb-box"), a = document.querySelector(".abschluss"); if (k && a) a.before(k); }
+</script>
+</body>
+</html>

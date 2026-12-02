@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>persönliche daten – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-seite="konto" data-nav="dunkel">
+<div id="nav"></div>
+<main class="sx">
+  <p class="ft pfad sx-pfad"><button class="ft" data-pfad-konto>konto</button> &nbsp;›&nbsp; <a href="persoenliche-daten.html" aria-current="page">persönliche daten</a></p>
+  <header class="sx-kopf">
+    <p class="h4 c-orange">dein profil</p>
+    <h1 class="ue">persönliche<br>daten</h1>
+    <p class="ft sx-intro">so kennen wir dich. halte deine angaben aktuell, damit deine ausrüstung sicher ankommt.</p>
+  </header>
+  <section class="sx-raster">
+    <div class="sx-block" data-bearbeiten>
+      <div class="sx-blockkopf"><span class="sx-nr">01</span><p class="h3">über dich</p><button class="sx-link h4" data-edit>bearbeiten</button></div>
+      <div class="sx-zeile"><p class="ft o6">vorname</p><input class="sx-wert ft" value="lena" readonly aria-label="vorname"></div><div class="sx-zeile"><p class="ft o6">nachname</p><input class="sx-wert ft" value="vogt" readonly aria-label="nachname"></div><div class="sx-zeile"><p class="ft o6">e-mail</p><input class="sx-wert ft" value="lenavogt@gmail.com" readonly aria-label="e-mail"></div><div class="sx-zeile"><p class="ft o6">telefon</p><input class="sx-wert ft" value="+41 79 123 45 67" readonly aria-label="telefon"></div><div class="sx-zeile"><p class="ft o6">geburtsdatum</p><input class="sx-wert ft" value="14.03.1998" readonly aria-label="geburtsdatum"></div>
+    </div>
+    <div class="sx-block" data-bearbeiten>
+      <div class="sx-blockkopf"><span class="sx-nr">02</span><p class="h3">basislager</p><button class="sx-link h4" data-edit>bearbeiten</button></div>
+      <div class="sx-zeile"><p class="ft o6">strasse & nr.</p><input class="sx-wert ft" value="leogasse 8" readonly aria-label="strasse & nr."></div><div class="sx-zeile"><p class="ft o6">plz & ort</p><input class="sx-wert ft" value="1966 swir" readonly aria-label="plz & ort"></div><div class="sx-zeile"><p class="ft o6">land</p><input class="sx-wert ft" value="schweiz" readonly aria-label="land"></div>
+      <p class="ft o6 sx-notiz">deine standard-lieferadresse für alle bestellungen.</p>
+    </div>
+    <div class="sx-block">
+      <div class="sx-blockkopf"><span class="sx-nr">03</span><p class="h3">sicherheit</p></div>
+      <div class="sx-zeile"><p class="ft o6">passwort</p><p class="ft">•••••••••• &nbsp;<button class="sx-link ft" data-toast="wir haben dir einen link zum zurücksetzen geschickt.">ändern</button></p></div>
+      <div class="sx-zeile"><p class="ft o6">mitglied seit</p><p class="ft">märz 2026 · 3 expeditionen</p></div>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script>
+function seiteStart() {
+  document.querySelectorAll("[data-bearbeiten]").forEach(b => {
+    const k = b.querySelector("[data-edit]");
+    k.onclick = () => { const an = !b.classList.contains("edit"); b.classList.toggle("edit", an);
+      b.querySelectorAll(".sx-wert").forEach(i => i.readOnly = !an); k.textContent = an ? "speichern" : "bearbeiten";
+      if (an) b.querySelector(".sx-wert").focus(); else toast("deine angaben wurden gespeichert."); };
+  });
+}
+</script>
+</body>
+</html>

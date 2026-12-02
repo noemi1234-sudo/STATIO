@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regenjacke – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* produkt aus der adresse: inhalt erst zeigen, wenn das richtige produkt eingesetzt ist (kein aufblitzen) */
+(function () { var p = new URLSearchParams(location.search).get("p");
+  if (p && p !== "regenjacke") { document.documentElement.classList.add("lade"); setTimeout(function () { document.documentElement.classList.remove("lade"); }, 2500); } })();
+</script>
+<style>html.lade main, html.lade #footer, html.lade .footer { visibility: hidden; }@media (max-width: 820px) { .groessen { width: 100% !important; } }
+</style>
+<script src="js/masken.js" defer></script>
+<script src="js/main.js" defer></script>
+<style>
+  .kauf { display: flex; flex-direction: column; align-items: flex-start; gap: calc(20 * var(--tu)); }
+  .kauf .bew-kurz { margin-top: calc(-6 * var(--tu)); }
+  .toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: calc(240 * var(--tu)); height: calc(42 * var(--tu)); border-radius: 999rem; box-shadow: inset 0 0 0 1rem rgba(0,0,0,.5); margin-top: calc(8 * var(--tu)); }
+  .toggle span { position: absolute; top: 0; left: 0; width: 50%; height: 100%; border-radius: 999rem; background: var(--orange); transition: left .2s; }
+  .toggle.herren span { left: 50%; }
+  .toggle button { position: relative; }
+  .farben { display: flex; gap: calc(10 * var(--tu)); margin-top: calc(-8 * var(--tu)); }
+  .farbe { width: calc(36 * var(--tu)); height: calc(36 * var(--tu)); border-radius: calc(8 * var(--tu)); }
+  .farbe.an { box-shadow: 0 0 0 2rem #fff, 0 0 0 3rem #000; }
+  .groessen { display: flex; flex-direction: column; gap: calc(8 * var(--tu)); width: calc(364 * var(--tu)); margin-top: calc(12 * var(--tu)); }
+  .wahlfeld { appearance: none; -webkit-appearance: none; border: 0; outline: none; cursor: pointer; width: 100%; font-family: var(--f-text); font-weight: 400; font-size: calc(16 * var(--tu)); letter-spacing: 0; color: rgba(0,0,0,.4); background: #fff; }
+  .wahlfeld.gewaehlt { color: #000; }
+  .wahlfeld.fehler { box-shadow: 0 0 0 2rem var(--orange), 0 4rem 2rem rgba(0,0,0,.25); }
+  .kaufzeile { display: flex; align-items: center; gap: calc(12 * var(--tu)); }
+  .anzahl { width: calc(98 * var(--tu)); justify-content: space-between; padding: calc(9 * var(--tu)) calc(14 * var(--tu)) calc(5 * var(--tu)); font-family: var(--f-kopf); font-weight: 300; }
+  .anzahl button { font: inherit; width: calc(20 * var(--tu)); }
+  .lauf { position: absolute; left: 0; top: 2376rem; width: 1440rem; height: 50rem; background: var(--orange); color: var(--tinte); }
+  .lauf__spur span { display: inline-flex; gap: 26rem; align-items: center; }
+  .herz.an svg path { fill: var(--orange); stroke: var(--orange); }
+
+  /* regenjacke: model mit der maus drehen */
+  .dreh { cursor: grab; touch-action: pan-y; transform: perspective(1400rem) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)); transform-origin: 50% 55%; filter: drop-shadow(calc(var(--ry, 0) * -.4rem) 18rem 18rem rgba(20,10,8,.18)); will-change: transform; }
+  .dreh.zieht { cursor: grabbing; }
+  .auswahl--gross { width: 100%; }
+  .auswahl--gross .auswahl__knopf { width: 100%; height: calc(52 * var(--tu)); justify-content: space-between; padding: 0 calc(22 * var(--tu)); }
+  .auswahl--gross .auswahl__knopf svg { width: calc(14 * var(--tu)); height: calc(8 * var(--tu)); }
+  .auswahl--gross:not(.gewaehlt) .auswahl__wert { opacity: .6; }
+  .auswahl--gross .auswahl__liste { left: 0; right: 0; max-height: calc(260 * var(--tu)); overflow-y: auto; }
+  .auswahl--gross.fehler .auswahl__knopf { box-shadow: inset 0 0 0 2rem var(--orange); }
+  .dreh-schatten { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,10,8,.22), transparent); pointer-events: none; }
+  .dreh-tipp { position: absolute; display: flex; align-items: center; gap: calc(10 * var(--tu)); padding: calc(9 * var(--tu)) calc(16 * var(--tu)) calc(7 * var(--tu)); border-radius: 99rem; background: var(--salbei-hell); color: var(--braun); transition: opacity .4s; pointer-events: none; }
+  #pd-sticker .stk, #pd-sticker .pfeil { transition: translate .08s linear; }
+</style>
+</head>
+<body data-seite="ausruestung" data-nav="dunkel">
+<div id="nav"></div>
+
+<main class="cv" style="height:3729rem">
+
+  <section class="sec">
+    <p class="a ft pfad c-schwarz nw" style="--x:35;--y:62"><a href="ausruestung.html">ausrüstung</a> &nbsp;›&nbsp; <a href="" id="pd-pfad" aria-current="page">regenjacke</a></p>
+    <img class="a fit" id="pd-bild" src="bilder/pd_main.png" alt="regenjacke" style="--x:225;--y:162;--w:552;--h:690">
+    <div class="dreh-schatten nur-desktop" id="dreh-schatten" style="left:300rem;top:832rem;width:400rem;height:40rem"></div>
+    <div id="pd-sticker">
+    <p class="a stk c-salbei pre" style="--x:275;--y:196;--w:236">brand
+neu</p>
+    <svg class="pfeil" style="left:356rem;top:239rem;width:47rem" viewBox="0 0 47 45" fill="none" aria-hidden="true"><path d="M1.0002 0.999791C1.19008 2.03886 2.80169 4.98191 5.99857 9.7535C9.21708 14.5574 16.9747 21.02 26.2586 27.9412C31.1695 31.6023 36.6356 32.9739 41.2992 36.1743C43.2632 37.5221 40.6646 41.524 40.1962 42.6736C39.2246 45.0585 43.8535 37.323 45.8272 29.7127C44.874 27.9151 43.3248 27.2188 42.0865 26.3632C41.4627 25.9322 40.8482 25.5076 40.2151 25.0701" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F43218"/></svg>
+    <p class="a stk c-orange r nw" style="--x:35;--y:308;--w:236">komfortabel</p>
+    <svg class="pfeil" style="left:253rem;top:346rem;width:76rem" viewBox="0 0 76 70" fill="none" aria-hidden="true"><path d="M1 1C11.8251 14.8768 15.7848 18.5186 27.6105 28.3967C37.0312 36.266 45.0902 40.2572 49.1159 42.7072C59.809 49.2151 65.1709 52.5736 69.1468 53.3674C71.4098 53.8192 73.3464 53.6792 74.036 52.9383C76.2428 50.5672 69.992 47.1474 68.3433 44.9297C66.2594 42.1265 70.2005 52.5972 70.2877 60.3371C66.1925 64.9458 61.4935 67.0505 59.3893 67.971C58.2098 68.381 56.8035 68.6749 54.6395 69.0069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+    <p class="a stk c-orange r pre" style="--x:576;--y:347;--w:236">wasser
+dicht</p>
+    <svg class="pfeil" style="left:640rem;top:392rem;width:68rem" viewBox="0 0 68 77" fill="none" aria-hidden="true"><path d="M67.0044 1C58.1462 16.2079 54.7129 20.3497 44.3249 31.7301C36.0495 40.7961 28.6012 45.8361 24.9421 48.8058C15.2226 56.6941 10.3617 60.744 6.52892 62.0659C4.34728 62.8183 2.40947 62.9403 1.62638 62.299C-0.879576 60.2466 4.85388 56.0163 6.18895 53.5968C7.8765 50.5386 5.38107 61.4446 6.33676 69.1258C11.0152 73.1411 15.9548 74.5939 18.1637 75.2228C19.3877 75.4702 20.8208 75.5721 23.0098 75.6097" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+    <p class="a stk c-salbei pre" style="--x:198;--y:589;--w:236">atmungs
+aktiv</p>
+    <svg class="pfeil" style="left:337rem;top:522rem;width:51rem" viewBox="0 0 51 41" fill="none" aria-hidden="true"><path d="M0.999782 39.348C2.05592 39.365 5.25729 38.3599 10.5619 36.1578C15.9024 33.9408 23.7572 27.5966 32.3601 19.8452C36.9107 15.745 39.3247 10.6526 43.3752 6.70486C45.081 5.0423 48.4976 8.3733 49.5334 9.05738C51.6823 10.4765 45.0012 4.42447 37.9238 1.00078C35.9745 1.58413 34.9887 2.96725 33.9075 4.01431C33.3628 4.54177 32.8263 5.06137 32.2735 5.5967" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F43218"/></svg>
+    </div>
+  </section>
+
+  <!-- kaufbereich -->
+  <section class="sec">
+    <div class="a kauf" style="--x:924;--y:205;--w:461">
+      <h1 class="stk c-braun nw" id="pd-name">regenjacke</h1>
+      <a class="bew-kurz" href="#bewertungen"><span data-sterne="5"></span><span class="h4" id="pd-note">4.8</span><span class="ft" id="pd-anzbew">· 16 bewertungen</span></a>
+      <p class="ft c-schwarz" id="pd-text">damit tropischer regen und feuchte bedingungen deiner dschungel-tour nichts anhaben können, haben wir die jungle regenjacke für anspruchsvolle outdoor-abenteuer mit einem wasserdichten und atmungsaktiven material entwickelt. sie schützt dich zuverlässig vor starken regenschauern und bietet gleichzeitig komfort.</p>
+      <div class="toggle" id="toggle"><span></span><button class="h4" data-schnitt="damen">damen</button><button class="h4" data-schnitt="herren">herren</button></div>
+      <p class="h3 c-schwarz nw" id="pd-preis">CHF 89.90</p>
+      <div class="farben" id="pd-farben"><button class="farbe an" style="background:#F43218" data-farbe="orange" aria-label="orange"></button><button class="farbe" style="background:rgba(209,211,179,.9)" data-farbe="salbei" aria-label="salbei"></button><button class="farbe" style="background:#000" data-farbe="schwarz" aria-label="schwarz"></button></div>
+      <div class="groessen"><button class="ft c-schwarz nw" id="pd-gtab" style="text-decoration:underline;align-self:flex-end" data-toast="grössentabelle: s = 86–92 cm brust, m = 93–99 cm, l = 100–106 cm.">meine grösse finden</button>
+      <select class="btn-alt wahlfeld" id="groesse" aria-label="grösse"><option value="">wähle eine grösse aus</option><option>xs</option><option>s</option><option>m</option><option>l</option><option>xl</option></select></div>
+      <div class="kaufzeile"><div class="btn-alt b-weiss anzahl"><button data-anz="-1" aria-label="weniger">–</button><span id="anz">1</span><button data-anz="1" aria-label="mehr">+</button></div>
+        <button class="btn btn--primaer" id="kaufen">in den warenkorb</button>
+        <button class="herz" id="herz" aria-label="merken"><span class="svg-wrap" data-icon="herz" style="display:block;width:calc(24 * var(--tu));height:calc(24 * var(--tu))"></span></button></div>
+    </div>
+  </section>
+
+  <!-- details -->
+  <section class="sec">
+    <img class="a img" id="pd-detail" src="bilder/pd_details.jpg" alt="regenjacke im detail" style="--x:0;--y:991;--w:868;--h:868">
+    <p class="a ft c-schwarz" style="--x:911;--y:1052;font-weight:700">für wen?</p>
+    <p class="a ft c-schwarz" id="pd-fuer" style="--x:1115;--y:1052;--w:290">für abenteurer, reisende und outdoor-fans.</p>
+    <div class="a linie" style="--x:911;--y:1099;--w:494"></div>
+    <p class="a ft c-schwarz" style="--x:911;--y:1109;font-weight:700">einsatz</p>
+    <p class="a ft c-schwarz nw" id="pd-einsatz" style="--x:1115;--y:1109">dschungel, tropen, feuchte regionen</p>
+    <div class="a linie" style="--x:911;--y:1136;--w:494"></div>
+    <p class="a ft c-schwarz" style="--x:911;--y:1147;font-weight:700">gewicht</p>
+    <p class="a ft c-schwarz nw" id="pd-gewicht" style="--x:1115;--y:1147">ca. 450g</p>
+    <div class="a linie" style="--x:911;--y:1173;--w:494"></div>
+    <p class="a ft c-schwarz" style="--x:911;--y:1185;font-weight:700">versand</p>
+    <p class="a ft c-schwarz nw" style="--x:1115;--y:1185">lieferung in 2 - 5 werktagen</p>
+    <p class="a stk c-salbei nw" id="pd-beschr-titel" style="--x:912;--y:1380">beschreibung</p>
+    <p class="a ft c-schwarz" id="pd-beschr" style="--x:911;--y:1425;--w:494">diese leichte regenjacke wurde speziell für wärme und feuchte regionen entwickelt. das wasserdichte material schützt dich vor starken regenschauern, während die atmungsaktive konstruktion dabei hilft, körperwärme und feuchtigkeit nach aussen abzugeben. gerade bei aktivitäten im tropischen klima sind belüftungsmöglichkeiten besonders sinnvoll.<br><br>die jacke lässt sich kompakt verstauen und ist damit ideal für mehrtägige dschungeltouren, wanderungen und expeditionen. die verstellbare kapuze schützt kopf und gesicht vor regen, während robuste materialien für den einsatz in dicht bewachsenen gebieten ausgelegt sind</p>
+    <div class="a linie" id="pd-fn-linie" style="--x:911;--y:1669;--w:240"></div>
+    <p id="pd-fn" class="a ft12 c-schwarz" style="--x:913;--y:1689;--w:492">¹ lässt körperwärme und feuchtigkeit nach aussen entweichen.<br>² öffnungen oder bereiche, durch die luft in die jacke gelangt und wärme entweichen kann.</p>
+  </section>
+
+  <!-- bewertungen -->
+  <section class="sec" id="bewertungen">
+    <h2 class="a ue c-orange nw" style="--x:56;--y:2027">bewertungen</h2>
+    <a class="a btn btn--kontur" href="bewertung.html" style="--x:1142;--y:2044">alle bewertungen<i data-icon="pfeil"></i></a>
+    <div class="m-reihe">
+      <div class="a bew" style="--x:56;--y:2140;--w:308"><span data-sterne="5"></span><p class="h4">„leicht, bequem und absolut wasserdicht, top!“</p><p class="ft">alessandro, 19 jahre</p></div>
+      <div class="a bew" style="--x:396;--y:2140;--w:308"><span data-sterne="5"></span><p class="h4">„sehr angenehm zu tragen und sieht dazu noch super aus.“</p><p class="ft">sergio, 23 jahre</p></div>
+      <div class="a bew" style="--x:736;--y:2140;--w:308"><span data-sterne="5"></span><p class="h4" id="pd-zitat">„super regenjacke.“</p><p class="ft">gino, 26 jahre</p></div>
+      <div class="a bew" style="--x:1076;--y:2140;--w:308"><span data-sterne="5"></span><p class="h4">„hält trocken und sitzt perfekt.“</p><p class="ft">tobias, 51 jahre</p></div>
+    </div>
+  </section>
+
+  <div class="lauf voll nur-desktop"><div class="lauf__spur h4">
+    <span>ausrüstung <i class="ft">✦</i> fundstücke <i class="ft">✦</i> einsteiger <i class="ft">✦</i> hier beginnt jede expedition <i class="ft">✦</i></span>
+    <span>ausrüstung <i class="ft">✦</i> fundstücke <i class="ft">✦</i> einsteiger <i class="ft">✦</i> hier beginnt jede expedition <i class="ft">✦</i></span>
+    <span>ausrüstung <i class="ft">✦</i> fundstücke <i class="ft">✦</i> einsteiger <i class="ft">✦</i> hier beginnt jede expedition <i class="ft">✦</i></span>
+    <span>ausrüstung <i class="ft">✦</i> fundstücke <i class="ft">✦</i> einsteiger <i class="ft">✦</i> hier beginnt jede expedition <i class="ft">✦</i></span>
+  </div></div>
+
+  <!-- passt dazu -->
+  <section class="sec">
+    <p class="a riesig" data-unten="2803" style="--x:14;--y:2561;font-size:248rem">PASST DAZU</p>
+    <div id="passt" style="display:contents"></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script>
+/* inhalte je produkt – die seite zeigt immer das angeklickte produkt (?p=id) */
+const KLEIDER = ["xs", "s", "m", "l", "xl"];
+const PD = {
+  regenjacke: { haupt: "bilder/pd_main.png", detail: "bilder/pd_details.jpg", sticker: true, note: "4.8", bew: 16, gewicht: "ca. 450g", groessen: KLEIDER, schnitt: true },
+  rucksack: { note: "4.7", bew: 23, gewicht: "ca. 1.9 kg", groessen: ["45 l", "60 l"], einsatz: "mehrtägige touren, expeditionen",
+    text: "unser expeditionsrucksack ist für lange tage im dichten grün gebaut: wasserdichtes material, ein tragesystem, das auch bei schwerer last bequem bleibt, und genug stauraum für alles, was du auf mehrtägigen touren brauchst.",
+    beschr: "der rucksack besteht aus robustem, wasserdichtem gewebe und verschweissten nähten, damit deine ausrüstung auch bei tropischem starkregen trocken bleibt. das gepolsterte, belüftete rückenteil verteilt das gewicht gleichmässig und sorgt für luftzirkulation.<br><br>mehrere aussentaschen, befestigungsschlaufen und ein separates bodenfach halten alles griffbereit und geordnet – ideal für dschungeltouren, expeditionen und lange wanderungen." },
+  muetze: { note: "4.6", bew: 11, gewicht: "ca. 90g", groessen: ["one size"], einsatz: "kühle nächte, höhenlagen",
+    text: "die wärmmütze hält dich warm, wenn die temperaturen nachts oder in höheren lagen fallen. weich, atmungsaktiv und klein genug, um immer mit dabei zu sein.",
+    beschr: "aus weichem, wärmendem strick, der auch leicht feucht noch isoliert. die mütze sitzt angenehm eng, ohne zu drücken, und lässt sich klein zusammenrollen.<br><br>ideal für kühle nächte im camp, frühe aufbrüche und touren in höhenlagen." },
+  longsleeve: { note: "4.7", bew: 9, gewicht: "ca. 210g", groessen: KLEIDER, schnitt: true, einsatz: "als basisschicht, kühle tage",
+    text: "das thermo-longsleeve ist deine erste schicht: es wärmt, transportiert feuchtigkeit vom körper weg und trocknet schnell – für angenehmes klima unter jeder jacke.",
+    beschr: "das leichte, elastische material liegt angenehm auf der haut und leitet schweiss zuverlässig nach aussen. so bleibst du auch bei wechselnden temperaturen trocken und warm.<br><br>flache nähte verhindern scheuerstellen unter dem rucksack – ideal als basisschicht auf mehrtägigen touren." },
+  regenhose: { note: "4.5", bew: 14, gewicht: "ca. 320g", groessen: KLEIDER, schnitt: true, einsatz: "dschungel, tropen, starkregen",
+    text: "die leichte regenhose schützt dich zuverlässig vor nässe und schlamm. sie ist schnell übergezogen und lässt sich kompakt im rucksack verstauen.",
+    beschr: "wasserdichtes, atmungsaktives material hält regen draussen und lässt körperfeuchtigkeit entweichen. seitliche reissverschlüsse am bein machen das an- und ausziehen auch mit schuhen einfach.<br><br>verstärkte bereiche an knie und saum halten dichtem unterholz und nassem boden stand." },
+  trekkingschuh: { detail: "bilder/h_schuh.jpg", note: "4.8", bew: 27, gewicht: "ca. 1.1 kg (paar)", groessen: ["38", "39", "40", "41", "42", "43", "44", "45", "46"], einsatz: "trekking, schlamm, unebenes gelände", gtab: "grössentabelle: 40 = 25.5 cm, 42 = 26.5 cm, 44 = 28 cm fusslänge.",
+    text: "der trekkingschuh gibt dir halt auf rutschigen wurzeln, steinigen pfaden und nassem boden. robust gebaut, wasserabweisend und bequem auch nach vielen kilometern.",
+    beschr: "die griffige profilsohle sorgt für sicheren tritt auf nassem und unebenem untergrund. das wasserabweisende obermaterial und die gepolsterte zunge schützen vor nässe und druckstellen.<br><br>eine stabile fersenkappe und eine dämpfende zwischensohle machen den schuh ideal für lange etappen mit gepäck." },
+  isojacke: { detail: "bilder/k_isojacke.jpg", note: "4.9", bew: 19, gewicht: "ca. 380g", groessen: KLEIDER, schnitt: true, einsatz: "kühle nächte, höhenlagen, camp",
+    text: "die isolationsjacke wärmt zuverlässig, wenn es kühl wird – leicht, komprimierbar und ideal als wärmende schicht für abende im camp und frühe aufbrüche.",
+    beschr: "die leichte isolierung speichert körperwärme auch bei feuchtigkeit. das winddichte aussenmaterial hält kalte luft draussen, während die jacke angenehm atmungsaktiv bleibt.<br><br>sie lässt sich klein in die eigene tasche packen und ist damit immer griffbereit im rucksack." },
+  handschuhe: { note: "4.6", bew: 8, gewicht: "ca. 120g (paar)", groessen: ["s", "m", "l", "xl"], einsatz: "klettern, seilarbeit, unterholz",
+    text: "die griffhandschuhe schützen deine hände bei seilarbeit, kletterpassagen und im dichten unterholz – mit verstärkten zonen und sicherem grip.",
+    beschr: "verstärkungen an handfläche und fingern sorgen für halt und schutz vor abrieb. das atmungsaktive obermaterial verhindert, dass die hände im feuchtwarmen klima schwitzen.<br><br>ein verstellbarer klettverschluss am handgelenk hält die handschuhe sicher an ihrem platz." },
+  kappe: { detail: "bilder/k_kappe.jpg", note: "4.7", bew: 12, gewicht: "ca. 80g", groessen: ["s/m", "l/xl"], einsatz: "sonne, hitze, tropen",
+    text: "die leichte expeditionskappe mit uv-schutz schützt kopf und nacken vor sonne und hitze – schnelltrocknend und angenehm luftig.",
+    beschr: "das schnelltrocknende material mit uv-schutz hält sonne ab und bleibt auch bei hoher luftfeuchtigkeit angenehm. belüftungszonen sorgen für luftzirkulation am kopf.<br><br>ein abnehmbarer nackenschutz und ein verstellbares band machen die kappe zum idealen begleiter in den tropen." },
+  seil: { detail: "bilder/a_seil.jpg", note: "4.9", bew: 7, gewicht: "ca. 3.9 kg", groessen: ["60 m"], einsatz: "flussquerungen, sicherung, camp", fuer: "für erfahrene abenteurer und expeditionsteams.",
+    text: "das expeditionsseil ist belastbar, abriebfest und für den einsatz in feuchter umgebung gemacht – zum sichern, für flussquerungen und den aufbau im camp.",
+    beschr: "der robuste kern und der abriebfeste mantel halten hohen belastungen stand. eine imprägnierung reduziert die wasseraufnahme, damit das seil auch nass leicht und handlich bleibt.<br><br>mit 60 m länge bist du für querungen, sicherungen und den lageraufbau gut ausgerüstet." },
+};
+
+/* 3d-ansicht wie bei der regenjacke: freigestelltes produkt mit stickern und pfeilen */
+const PFEIL = '<path d="M1 1C1.2 2 2.8 5 6 9.8C9.2 14.6 17 21 26.3 27.9C31.2 31.6 36.6 33 41.3 36.2C43.3 37.5 40.7 41.5 40.2 42.7C39.2 45 43.9 37.3 45.8 29.7C44.9 27.9 43.3 27.2 42.1 26.4L40.2 25.1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+// p: zielpunkt am produkt (anteil am bild), l/r: seite des stickers, dy: versatz in rem
+const STICK = {
+  rucksack: { fade: "unten", st: [
+    { t: "wasser\ndicht", c: "orange", p: [.12, .26], side: "l", dy: -70 },
+    { t: "60 l", c: "salbei", p: [.78, .52], side: "r", dy: -30 },
+    { t: "gepolstert", c: "orange", p: [.20, .52], side: "l", dy: 70 } ] },
+  muetze: { st: [
+    { t: "weicher\nstrick", c: "orange", p: [.40, .08], side: "l", dy: -40 },
+    { t: "warm", c: "salbei", p: [.92, .45], side: "r", dy: -30 },
+    { t: "one size", c: "orange", p: [.12, .55], side: "l", dy: 60 } ] },
+  longsleeve: { fade: "unten", st: [
+    { t: "schnell\ntrocken", c: "orange", p: [.08, .42], side: "l", dy: -60 },
+    { t: "flach", c: "salbei", p: [.88, .30], side: "r", dy: -50 },
+    { t: "elastisch", c: "orange", p: [.30, .72], side: "l", dy: 60 } ] },
+  regenhose: { fade: "oben", st: [
+    { t: "wasser\ndicht", c: "orange", p: [.12, .30], side: "l", dy: -50 },
+    { t: "zipper", c: "salbei", p: [.82, .48], side: "r", dy: -40 },
+    { t: "robuster\nsaum", c: "orange", p: [.14, .86], side: "l", dy: 30 } ] },
+  trekkingschuh: { fade: "rechts", st: [
+    { t: "griffige\nsohle", c: "orange", p: [.20, .62], side: "l", dy: 70 },
+    { t: "wasser\nabweisend", c: "salbei", p: [.30, .30], side: "l", dy: -80 },
+    { t: "gepolstert", c: "orange", p: [.62, .30], side: "r", dy: -70 } ] },
+  isojacke: { fade: "unten", st: [
+    { t: "wind\ndicht", c: "orange", p: [.10, .45], side: "l", dy: -50 },
+    { t: "leicht", c: "salbei", p: [.90, .40], side: "r", dy: -40 },
+    { t: "packbar", c: "orange", p: [.20, .78], side: "l", dy: 50 } ] },
+  handschuhe: { fade: "unten", st: [
+    { t: "sicherer\ngrip", c: "orange", p: [.18, .45], side: "l", dy: -30 },
+    { t: "luftig", c: "salbei", p: [.86, .14], side: "r", dy: -20 },
+    { t: "verstärkt", c: "orange", p: [.22, .66], side: "l", dy: 70 } ] },
+  kappe: { fade: "unten", st: [
+    { t: "uv-\nschutz", c: "orange", p: [.28, .06], side: "l", dy: -40 },
+    { t: "leicht", c: "salbei", p: [.86, .22], side: "r", dy: -30 },
+    { t: "schnell\ntrocken", c: "orange", p: [.10, .48], side: "l", dy: 50 } ] },
+  moskitonetz: { nofarbe: 1, st: [
+    { t: "1–2\npersonen", c: "orange", p: [.42, .12], side: "l", dy: -40 },
+    { t: "600 g", c: "salbei", p: [.88, .62], side: "r", dy: -20 } ] },
+  erstehilfe: { nofarbe: 1, st: [
+    { t: "42\nteile", c: "orange", p: [.12, .30], side: "l", dy: -40 },
+    { t: "wasser\nfest", c: "salbei", p: [.88, .70], side: "r", dy: 20 } ] },
+  stirnlampe: { nofarbe: 1, fade: "unten", st: [
+    { t: "300\nlumen", c: "orange", p: [.28, .08], side: "l", dy: -30 },
+    { t: "IPX6", c: "salbei", p: [.86, .14], side: "r", dy: -20 } ] },
+  drybag: { nofarbe: 1, st: [
+    { t: "20 l", c: "orange", p: [.12, .45], side: "l", dy: -20 },
+    { t: "wasser\ndicht", c: "salbei", p: [.88, .30], side: "r", dy: -50 } ] },
+  kompass: { nofarbe: 1, fade: "oben", st: [
+    { t: "leucht-\nskala", c: "orange", p: [.30, .78], side: "l", dy: -90 },
+    { t: "40 g", c: "salbei", p: [.66, .70], side: "r", dy: -30 } ] },
+  tarp: { nofarbe: 1, st: [
+    { t: "robust", c: "orange", p: [.20, .30], side: "l", dy: -60 },
+    { t: "schnell\naufgebaut", c: "salbei", p: [.80, .30], side: "r", dy: -60 } ] },
+  wasserfilter: { nofarbe: 1, fade: "unten", st: [
+    { t: "sauberes\nwasser", c: "orange", p: [.30, .50], side: "l", dy: -20 },
+    { t: "leicht", c: "salbei", p: [.80, .14], side: "r", dy: -20 } ] },
+  fleecejacke: { nofarbe: 1, fade: "unten", st: [
+    { t: "warm", c: "orange", p: [.14, .50], side: "l", dy: -30 },
+    { t: "weich", c: "salbei", p: [.90, .40], side: "r", dy: -30 } ] },
+};
+function stickerSetzen(hb, id) {
+  const cfg = STICK[id], box = { x: 170, y: 190, w: 560, h: 650 };
+  const $ = x => document.getElementById(x);
+  hb.src = "bilder/pd_" + id + ".png";
+  const unten = cfg.fade === "unten", oben = cfg.fade === "oben";
+  hb.style.cssText = `--x:${box.x};--y:${box.y};--w:${box.w};--h:${box.h};object-position:${unten ? "50% 100%" : oben ? "50% 0%" : "50% 50%"}`;
+  const maske = { unten: "linear-gradient(180deg,#000 82%,transparent 100%)", oben: "linear-gradient(0deg,#000 85%,transparent 100%)", rechts: "linear-gradient(90deg,#000 80%,transparent 100%)" }[cfg.fade];
+  if (maske) { hb.style.webkitMaskImage = maske; hb.style.maskImage = maske; }
+  const los = () => {
+    const iw = hb.naturalWidth, ih = hb.naturalHeight, k = Math.min(box.w / iw, box.h / ih), dw = iw * k, dh = ih * k;
+    const L = box.x + (box.w - dw) / 2, T = unten ? box.y + box.h - dh : oben ? box.y : box.y + (box.h - dh) / 2;
+    let html = "";
+    cfg.st.forEach(o => {
+      const tx = L + o.p[0] * dw, ty = T + o.p[1] * dh, links = o.side === "l";
+      const zeilen = o.t.split("\n").length, th = zeilen * 30;
+      const ax = links ? tx - 130 : tx + 130, ay = ty + o.dy;          // ankerpunkt des textes (innenkante, mitte)
+      const farbe = o.c === "orange" ? "c-orange" : "c-salbei";
+      html += `<p class="a stk ${farbe} pre${links ? " r" : ""}" style="--x:${(links ? ax - 300 : ax).toFixed(0)};--y:${(ay - th / 2).toFixed(0)};--w:300">${o.t}</p>`;
+      // pfeil zwischen text und ziel, zeigt aufs produkt
+      const vx = tx - ax, vy = ty - ay, len = Math.hypot(vx, vy), ux = vx / len, uy = vy / len;
+      const mx = ax + ux * (len * .5), my = ay + uy * (len * .5);
+      const rot = Math.atan2(vy, vx) * 180 / Math.PI - 40, w = 56;
+      const strich = o.c === "orange" ? "#140A08" : "#F43218";
+      html += `<svg class="pfeil" style="left:${(mx - w / 2).toFixed(0)}rem;top:${(my - w * .48).toFixed(0)}rem;width:${w}rem;transform:rotate(${rot.toFixed(1)}deg)" viewBox="0 0 47 45" fill="none" stroke="${strich}">${PFEIL}</svg>`;
+    });
+    $("pd-sticker").insertAdjacentHTML("afterend", `<div id="pd-sticker2" class="nur-desktop">${html}</div>`);
+    // schatten + hinweis unter das produkt setzen, dann drehbar machen
+    const sch = $("dreh-schatten"), tipp = $("dreh-tipp"), mitte = L + dw / 2, boden = T + dh;
+    if (sch) { sch.style.left = (mitte - 200) + "rem"; sch.style.top = (boden - 22) + "rem"; sch.style.display = cfg.fade ? "none" : ""; }
+    pfeileFreiBald("#pd-sticker2", hb);
+    drehenStart("#pd-sticker2 .stk, #pd-sticker2 .pfeil");
+    if (tipp) { tipp.style.left = (mitte - 96) + "rem"; tipp.style.top = (Math.min(boden, 850) + 26) + "rem"; }
+  };
+  if (hb.complete && hb.naturalWidth) los(); else hb.addEventListener("load", los, { once: true });
+}
+function pdDaten(id) {
+  const p = PRODUKTE[id], d = PD[id] || {};
+  return Object.assign({ haupt: p.bild, note: "4.7", bew: 6, gewicht: "–", groessen: ["one size"], einsatz: "dschungel, tropen, feuchte regionen", fuer: "für abenteurer, reisende und outdoor-fans.",
+    text: p.text.replace(/\.$/, "") + ". entwickelt für touren im dschungel und in feuchten regionen.", beschr: p.text }, d);
+}
+
+/* regenjacke: model drehen (ziehen mit maus/finger, sanftes nachschwingen) */
+function drehenStart(auswahl) {
+  const img = document.getElementById("pd-bild"), tipp = document.getElementById("dreh-tipp"), sch = document.getElementById("dreh-schatten");
+  img.classList.add("dreh"); img.draggable = false;
+  const st = [...document.querySelectorAll(auswahl || "#pd-sticker .stk, #pd-sticker .pfeil")];
+  const tiefe = st.map((e, i) => (i % 2 ? .55 : .9));       // sticker schweben vor dem model
+  let ry = 0, rx = 0, v = 0, zieht = false, lx = 0, ly = 0, berührt = false, t0 = performance.now();
+  const setzen = () => {
+    img.style.setProperty("--ry", ry.toFixed(2)); img.style.setProperty("--rx", rx.toFixed(2));
+    const rem = innerWidth / 1440;
+    st.forEach((e, i) => e.style.translate = `${(-ry * 1.1 * tiefe[i] * rem).toFixed(1)}px 0`);
+    if (sch) sch.style.transform = `scaleX(${(1 - Math.abs(ry) / 140).toFixed(3)}) translateX(${(-ry * 1.2).toFixed(1)}rem)`;
+  };
+  img.addEventListener("pointerdown", e => { zieht = true; berührt = true; lx = e.clientX; ly = e.clientY; img.setPointerCapture(e.pointerId); img.classList.add("zieht"); if (tipp) tipp.style.opacity = 0; });
+  img.addEventListener("pointermove", e => { if (!zieht) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    v = dx * .2; ry = Math.max(-24, Math.min(24, ry + dx * .2)); rx = Math.max(-8, Math.min(8, rx - dy * .08)); setzen(); });
+  const los = () => { zieht = false; img.classList.remove("zieht"); };
+  img.addEventListener("pointerup", los); img.addEventListener("pointercancel", los);
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function schritt(t) {
+    if (!zieht) {
+      if (!berührt && !ruhig) { ry = Math.sin((t - t0) / 1400) * 10; }      // kurzes vorführen, bis jemand zieht
+      else { v += -ry * .02; v *= .9; ry += v; rx *= .9; }
+      setzen();
+    }
+    requestAnimationFrame(schritt);
+  })(t0);
+}
+let verschieben = 0;
+function seiteStart() {
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("lade")));
+  let id = new URLSearchParams(location.search).get("p");
+  if (!PRODUKTE[id] || PRODUKTE[id].fund || id === "paket") id = "regenjacke";
+  const p = PRODUKTE[id], d = pdDaten(id), $ = x => document.getElementById(x);
+  if (id === "regenjacke") { const hb0 = $("pd-bild"), go = () => pfeileFreiBald("#pd-sticker", hb0); hb0.complete && hb0.naturalWidth ? go() : hb0.addEventListener("load", go, { once: true }); drehenStart(); } else if (!STICK[id]) { const t = document.getElementById("dreh-tipp"), sc = document.getElementById("dreh-schatten"); t && t.remove(); sc && sc.remove(); }
+  if (id !== "regenjacke") {
+    document.title = p.name + " – statio";
+    $("pd-pfad").textContent = p.name; $("pd-name").textContent = p.name;
+    $("pd-text").textContent = d.text; $("pd-preis").textContent = chf(p.preis);
+    $("pd-note").textContent = d.note; $("pd-anzbew").textContent = "· " + d.bew + " bewertungen";
+    const hb = $("pd-bild"); hb.alt = p.name;
+    if (STICK[id]) stickerSetzen(hb, id); else { hb.src = d.haupt; }
+    $("pd-sticker").style.display = "none";
+    const det = $("pd-detail"); det.alt = p.name + " im detail";
+    if (d.detail) { det.src = d.detail; det.style.objectPosition = "50% 25%"; }
+    else {
+      // kein weiteres bild: beschreibung links, tabelle rechts, rest der seite rückt nach oben
+      det.remove();
+      $("pd-beschr-titel").style.cssText = "--x:56;--y:1040";
+      $("pd-beschr").style.cssText = "--x:56;--y:1090;--w:640";
+      verschieben = -590;
+    }
+    $("pd-fuer").textContent = d.fuer; $("pd-einsatz").textContent = d.einsatz; $("pd-gewicht").textContent = d.gewicht;
+    $("pd-beschr").innerHTML = d.beschr;
+    $("pd-fn").style.display = $("pd-fn-linie").style.display = "none";
+    $("pd-zitat").textContent = "„super qualität, absolut empfehlenswert.“";
+    if (!d.schnitt) $("toggle").style.display = "none";
+    if (!d.schnitt && (!STICK[id] || STICK[id].nofarbe)) $("pd-farben").style.display = "none";
+    if (d.gtab) $("pd-gtab").dataset.toast = d.gtab;
+    if (d.groessen.length === 1) $("pd-gtab").style.visibility = "hidden";
+  }
+  // grössen
+  const g = $("groesse");
+  g.innerHTML = (d.groessen.length > 1 ? '<option value="">wähle eine grösse aus</option>' : "") + d.groessen.map(x => `<option>${x}</option>`).join("");
+  g.classList.toggle("gewaehlt", !!g.value);
+  // passt dazu
+  const andere = ["regenjacke", "rucksack", "muetze", "isojacke", "kappe", "trekkingschuh"].filter(x => x !== id).slice(0, 3);
+  $("passt").innerHTML = '<div class="m-reihe">' + andere.map((x, i) => `<a class="bx b-braun kachel" href="${produktLink(x)}" data-produkt="${x}" style="--x:${i * 489};--y:2803;--w:462;--h:620" aria-label="${PRODUKTE[x].name}"></a>`).join("") + "</div>"
+    + andere.map((x, i) => `<img class="a fit" src="${PRODUKTE[x].bild}" alt="${PRODUKTE[x].name}" style="--x:${i * 489 + 24};--y:2850;--w:414;--h:565;object-position:50% 100%;pointer-events:none">`).join("")
+    + andere.map((x, i) => `<div class="a" style="--x:${i * 489 + 20};--y:3449"><p class="h4 c-schwarz">${PRODUKTE[x].name}</p><p class="ft c-schwarz" style="margin:calc(4 * var(--tu)) 0 calc(9 * var(--tu))">${PRODUKTE[x].text}</p><p class="h4 c-schwarz">${chf(PRODUKTE[x].preis)}</p></div>`).join("");
+  if (verschieben) {
+    const cv = document.querySelector("main.cv");
+    cv.querySelectorAll(".a, .bx").forEach(e => { const y = parseFloat(e.style.getPropertyValue("--y")); if (y >= 1900) e.style.setProperty("--y", y + verschieben); });
+    cv.querySelectorAll("[data-unten]").forEach(e => e.dataset.unten = +e.dataset.unten + verschieben);
+    const lauf = cv.querySelector(".lauf"); if (lauf) lauf.style.top = (2376 + verschieben) + "rem";
+    cv.style.height = (3729 + verschieben) + "rem";
+  }
+  aktionenSetzen();
+  if (typeof auswahlSetzen === "function") auswahlSetzen();
+
+  let anz = 1;
+  // grössenwahl im gleichen stil wie «sortieren nach»
+  const aw = document.createElement("div"); aw.className = "auswahl auswahl--gross"; aw.id = "groesse-wahl";
+  const ohne = !g.options[0].value;
+  aw.dataset.optionen = [...g.options].map(o => (o.value || "") + ":" + o.textContent).join("|");
+  g.style.display = "none"; g.after(aw); auswahlSetzen();
+  if (ohne) aw.querySelector("[data-wert='']").parentElement.remove(); else { g.value = g.options[0].value; }
+  aw.addEventListener("wahl", e => { g.value = e.detail; g.onchange(); });
+  g.onchange = () => { g.classList.toggle("gewaehlt", !!g.value); aw.classList.toggle("gewaehlt", !!g.value); g.classList.remove("fehler"); aw.classList.remove("fehler"); };
+  if (!ohne) g.onchange();
+  document.querySelectorAll("[data-anz]").forEach(b => b.onclick = () => { anz = Math.max(1, anz + +b.dataset.anz); $("anz").textContent = anz; });
+  document.querySelectorAll("[data-schnitt]").forEach(b => b.onclick = () => $("toggle").classList.toggle("herren", b.dataset.schnitt === "herren"));
+  // farbwahl färbt das model um
+  const basis = id === "regenjacke" ? "bilder/pd_main" : "bilder/pd_" + id;
+  if (id === "regenjacke" || (STICK[id] && !STICK[id].nofarbe)) ["salbei", "schwarz"].forEach(f => { const i = new Image(); i.src = basis + "_" + f + ".png"; });
+  document.querySelectorAll("[data-farbe]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-farbe]").forEach(x => x.classList.toggle("an", x === b));
+    if (id !== "regenjacke" && (!STICK[id] || STICK[id].nofarbe)) return;
+    const img = $("pd-bild"), f = b.dataset.farbe; img.style.transition = "opacity .15s"; img.style.opacity = .3;
+    setTimeout(() => { img.src = basis + (f === "orange" ? "" : "_" + f) + ".png"; img.onload = () => img.style.opacity = 1; }, 150); });
+  $("kaufen").onclick = () => {
+    if (!g.value) { g.classList.add("fehler"); document.getElementById("groesse-wahl").classList.add("fehler"); toast("bitte wähle zuerst eine grösse aus."); return; }
+    Korb.add(id, anz); oeffne("korb");
+  };
+  const h = $("herz"); h.classList.toggle("an", Merk.hat(id));
+  h.onclick = () => { const an = Merk.umschalten(id); h.classList.toggle("an", an); toast(an ? "auf deiner merkliste gespeichert." : "von der merkliste entfernt.", an ? ["merkliste", "merkliste.html"] : null); };
+}
+</script>
+</body>
+</html>

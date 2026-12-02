@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meine bestellungen – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script>try{localStorage.setItem('statio-angemeldet','true')}catch(e){}</script>
+<script src="js/main.js" defer></script>
+<style>
+  .kz { font-family: var(--f-kopf); font-weight: 800; font-size: 54rem; line-height: 1; letter-spacing: -2.2rem; color: var(--braun); white-space: nowrap; }
+  .kz-reihe { display: flex; align-items: flex-end; }
+  .kz-reihe > div { padding: 0 calc(40 * var(--tu)); border-left: 1.5rem solid rgba(209,211,179,.35); }
+  .kz-reihe > div:first-child { border-left: 0; padding-left: 0; }
+  .kz-reihe > div:last-child { padding-right: 0; }
+  .kz-reihe .kz { color: var(--salbei); font-size: 64rem; }
+  .kz-reihe .ft { color: rgba(209,211,179,.75); margin-top: calc(10 * var(--tu)); }
+  .karte-b { overflow: hidden; background: none; border-top: 1.5rem solid rgba(43,21,17,.3); }
+  .karte-b .kb-kopf, .karte-b .kb-meta, .karte-b .kb-bilder { left: 0; }
+  .karte-b .kb-weg { left: 1rem; }
+  .karte-b .kb-summe, .karte-b .kb-knoepfe { right: 0; }
+  .karte-b .thumb { background: var(--salbei-hell); }
+  .kb-kopf { position: absolute; left: 36rem; top: 30rem; display: flex; align-items: center; gap: calc(18 * var(--tu)); }
+  .kb-meta { position: absolute; left: 36rem; top: 58rem; }
+  .kb-bilder { gap: calc(14 * var(--tu)) !important; padding-top: 22rem; }
+  .kb-bilder::before { content: ""; position: absolute; left: -14rem; right: -14rem; top: -2rem; height: 14rem; border-bottom: 2rem solid var(--orange); border-radius: 0 0 50% 50% / 0 0 100% 100%; pointer-events: none; }
+  .kb-bilder .thumb { position: relative; background: var(--salbei) !important; box-shadow: 0 6rem 14rem rgba(43,21,17,.14); transform: rotate(calc(var(--r, 0) * 1deg)) !important; transform-origin: 50% -16rem; transition: none !important; overflow: visible !important; cursor: pointer; }
+  .kb-bilder .thumb::before { content: ""; position: absolute; left: 50%; top: 7rem; width: 7rem; height: 7rem; margin-left: -3.5rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5rem var(--braun); z-index: 1; }
+  .kb-bilder .thumb::after { content: ""; position: absolute; left: 50%; top: -16rem; width: 1.5rem; height: 26rem; margin-left: -.75rem; background: var(--braun); }
+  .kb-anz { position: absolute; right: -8rem; top: -8rem; z-index: 2; min-width: 26rem; height: 26rem; padding: 0 6rem; border-radius: 99rem; background: var(--orange); color: var(--tinte); font-family: var(--f-text); font-weight: 400; font-size: 12rem; display: grid; place-items: center; }
+  .bs-topo { height: 620rem !important; }
+  .bs-wert .ft { color: var(--salbei); opacity: .85; } .bs-wert .h4 { color: #fff; margin-top: calc(2 * var(--tu)); }
+  .bs-kopfbereich .pfad, .bs-kopfbereich .pfad a, .bs-kopfbereich .pfad button { color: rgba(209,211,179,.85) !important; }
+  .bs-kopfbereich .pfad { opacity: 1 !important; }
+  .bs-kopfbereich .sx-kopf { border-bottom: 0 !important; }
+  .bs-kopfbereich .sx-kopf .ue { color: #fff; }
+  .bs-kopfbereich .sx-intro { color: var(--salbei); }
+  .bs-kopfbereich .sx-zahlen .ft { color: var(--salbei); opacity: .85; }
+  .bs-stopp { position: absolute; width: 16rem; height: 16rem; border-radius: 50%; background: var(--braun); box-shadow: inset 0 0 0 2rem var(--salbei); }
+  .bs-stopp::before { content: ""; position: absolute; inset: 4.5rem; border-radius: 50%; background: var(--salbei); }
+  .bs-stopp::after { content: ""; position: absolute; inset: -5rem; border-radius: 50%; border: 2rem solid var(--salbei); animation: statuspuls 2.2s ease-out infinite; }
+  .bs-stopp:nth-of-type(2)::after { animation-delay: .35s; } .bs-stopp:nth-of-type(3)::after { animation-delay: .7s; }
+  .bs-ziel { display: flex; align-items: flex-end; justify-content: flex-end; gap: 10rem; color: #fff; }
+  .bs-ziel .ft { text-decoration: underline; text-underline-offset: 3rem; margin-bottom: 4rem; }
+  .bs-ziel svg { transition: transform .3s cubic-bezier(.3,1.6,.5,1); } .bs-ziel:hover svg { transform: translateY(-5rem); }
+  .kb-puls { position: relative; }
+  .status--weg { background: var(--orange) !important; color: var(--tinte); padding-left: calc(14 * var(--tu)) !important; }
+  .kb-weg { font-size: calc(14 * var(--tu)); }
+  .kb-weg .kb-stufe { display: inline-flex; align-items: center; gap: calc(8 * var(--tu)); opacity: .5; }
+  .kb-weg .kb-stufe::before { content: ""; width: 10rem; height: 10rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5rem var(--braun); }
+  .kb-weg .kb-stufe.an { opacity: 1; } .kb-weg .kb-stufe.an::before { background: var(--orange); box-shadow: none; }
+  .kb-weg .kb-stufe.jetzt::before { display: none; }
+  .kb-weg .kb-puls { width: 10rem; height: 10rem; border-radius: 50%; background: var(--orange); margin: 0 4rem; }
+  .kb-weg { gap: calc(12 * var(--tu)) !important; }
+  .kb-weg i { width: 50rem; height: 0; border-top: 1.5rem dashed rgba(43,21,17,.45); } .kb-weg i.an { border-top: 1.5rem solid var(--orange); }
+
+  .kb-puls::after { content: ""; position: absolute; inset: -6rem; border-radius: 50%; border: 2rem solid var(--orange); animation: statuspuls 2s ease-out infinite; }
+  .kb-weg { position: absolute; left: 37rem; top: 82rem; display: flex; align-items: center; gap: calc(10 * var(--tu)); }
+  .kb-bilder { position: absolute; left: 36rem; bottom: 28rem; display: flex; gap: calc(12 * var(--tu)); }
+  .kb-bilder .thumb { width: 92rem; height: 92rem; transition: transform .2s; }
+  .kb-bilder .thumb img { max-width: 80rem; max-height: 82rem; }
+  .kb-bilder .thumb:hover { transform: translateY(-3rem); }
+  .kb-preis { color: var(--braun); }
+  .kb-summe { position: absolute; right: 36rem; top: 30rem; text-align: right; }
+  .kb-summe .kz { color: var(--orange); font-size: 44rem; letter-spacing: -1.6rem; margin-top: 12rem; }
+  .kb-knoepfe { position: absolute; right: 36rem; bottom: 28rem; display: flex; gap: calc(12 * var(--tu)); }
+  .b-braun .kz { color: var(--salbei); }
+  .tickets { position: absolute; left: 34rem; top: 226rem; display: flex; align-items: center; gap: calc(12 * var(--tu)); }
+@media (max-width: 820px) {
+  .cv .bx.karte-b:not(:empty) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 10px; padding: 22px 0 !important; margin: 0 20px !important; }
+  .cv .bx.karte-b:not(:empty) > * { position: static !important; margin: 0 !important; width: auto !important; }
+  .cv .bx.karte-b:not(:empty) > .kb-kopf { grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; }
+  .cv .bx.karte-b:not(:empty) > .kb-meta { grid-column: 1; }
+  .cv .bx.karte-b:not(:empty) > .kb-weg { display: none !important; }
+  .cv .bx.karte-b:not(:empty) > .kb-bilder { grid-column: 1 / -1; flex-wrap: nowrap; gap: 10px !important; } .kb-bilder .thumb { width: 54px !important; height: 54px !important; }
+  .kb-bilder .thumb { width: 60px !important; height: 60px !important; } .kb-bilder .thumb img { max-width: 52px !important; max-height: 52px !important; }
+  .cv .bx.karte-b:not(:empty) > .kb-summe { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; text-align: left; }
+  .kb-summe .kz { font-size: 24px; }
+  .cv .bx.karte-b:not(:empty) > .kb-knoepfe { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .kb-knoepfe .btn { flex: 1; justify-content: center; }
+  .sx-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .sx-zahlen > div:nth-child(3) { grid-column: 1 / -1; } .sx-zahl { font-size: 28px !important; }
+}
+</style>
+</head>
+<body data-seite="konto">
+<div id="nav"></div>
+
+<main class="cv" style="height:2156rem">
+  <section class="sec m-braun bs-kopfbereich kopf-hell">
+    <div class="bx b-braun voll" style="--x:0;--y:0;--w:1440;--h:620"></div>
+    <svg class="topo deko bs-topo" style="left:0rem;top:0rem;width:1440rem;height:620rem;overflow:hidden" viewBox="0 0 1440 620" fill="none" stroke="#D1D3B3"><path d="M1168.3 330.0L1172.9 338.5L1172.6 347.2L1167.1 355.0L1157.4 360.9L1145.7 364.9L1134.1 367.5L1123.9 369.6L1115.2 372.2L1107.3 375.6L1099.1 379.4L1090.0 382.6L1080.0 384.4L1069.6 384.6L1059.4 383.3L1049.4 381.2L1039.3 378.8L1028.9 376.1L1018.2 372.8L1008.1 368.2L1000.3 361.9L996.3 354.0L996.7 345.5L1000.9 337.2L1007.1 330.0L1013.1 323.9L1016.9 318.3L1018.2 312.3L1017.8 305.1L1017.8 297.0L1020.1 288.5L1025.8 281.1L1034.6 275.6L1045.6 272.5L1057.4 271.6L1069.0 271.9L1080.0 272.8L1090.7 274.0L1101.1 275.5L1111.1 278.1L1119.9 282.1L1127.0 287.6L1132.1 293.9L1136.0 300.2L1139.9 306.1L1145.2 311.3L1152.4 316.6L1160.7 322.6L1168.3 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1250.6 330.0L1254.4 345.9L1254.0 362.3L1246.9 377.8L1232.2 390.8L1211.5 399.9L1188.0 404.8L1165.4 407.1L1146.1 409.3L1130.2 413.9L1115.6 422.0L1099.5 432.7L1080.0 443.4L1057.0 450.8L1032.6 452.5L1009.5 447.9L990.0 438.0L974.7 425.0L962.6 411.3L952.1 397.9L942.3 385.0L933.5 372.0L927.2 358.3L925.3 344.1L928.2 330.0L934.8 316.8L942.6 304.5L949.0 292.4L953.0 279.2L955.7 264.0L960.1 247.0L969.2 230.0L984.9 216.0L1006.8 207.7L1032.2 206.4L1057.4 211.4L1080.0 220.2L1099.1 229.5L1116.0 236.9L1132.9 241.6L1151.2 244.7L1170.9 248.0L1190.6 253.5L1207.9 262.1L1221.5 273.4L1231.3 286.6L1238.6 300.6L1244.9 315.0L1250.6 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1334.6 330.0L1320.4 351.9L1306.7 372.1L1294.2 391.4L1280.9 410.3L1264.4 427.9L1243.1 442.9L1217.7 454.2L1190.3 462.3L1163.2 469.0L1136.8 476.8L1109.9 487.2L1080.0 499.5L1045.7 510.6L1007.9 516.4L970.4 513.2L938.5 499.7L916.1 477.9L904.1 451.7L899.8 425.7L897.5 402.9L892.2 383.8L881.3 366.9L866.1 349.5L851.0 330.0L841.0 308.2L839.6 285.4L847.4 263.3L862.1 242.9L880.7 224.1L901.1 206.2L923.3 188.6L948.5 172.4L978.1 159.7L1011.7 153.4L1046.8 155.3L1080.0 164.7L1108.8 178.7L1133.0 193.0L1155.5 203.8L1180.3 209.8L1210.5 212.3L1246.1 215.0L1283.4 221.9L1316.3 235.5L1339.0 255.7L1348.5 280.2L1345.6 305.8L1334.6 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1425.9 330.0L1394.0 358.6L1359.4 381.8L1330.6 401.9L1311.1 422.4L1298.9 446.3L1287.9 474.0L1271.7 502.9L1246.0 529.0L1210.8 548.6L1169.1 560.1L1124.6 564.6L1080.0 564.6L1035.8 562.5L991.5 558.7L947.5 551.4L906.3 538.2L872.1 517.6L848.5 490.3L836.6 459.3L833.1 428.7L831.1 401.4L823.6 377.6L806.4 354.9L781.1 330.0L754.7 300.3L736.6 266.3L734.9 231.0L752.7 199.2L787.3 174.5L832.0 158.3L879.1 148.8L923.6 142.5L964.0 136.2L1002.2 128.9L1040.4 122.0L1080.0 118.2L1119.9 120.0L1158.4 127.5L1194.3 139.0L1228.7 151.7L1264.6 163.5L1304.5 174.6L1348.2 187.5L1391.5 205.5L1426.8 230.5L1446.4 262.0L1445.7 296.7L1425.9 330.0Z" stroke-opacity="0.28" stroke-width="1.6"/><path d="M1493.6 330.0L1472.2 365.7L1439.3 396.7L1403.1 422.7L1371.8 446.6L1349.4 473.1L1334.0 505.8L1318.5 545.2L1294.2 586.9L1255.7 623.7L1203.0 647.8L1141.7 654.6L1080.0 644.6L1024.3 622.7L977.0 596.1L935.8 571.1L896.5 550.0L856.2 531.9L815.4 513.2L777.6 490.7L746.9 463.1L725.4 431.7L711.3 398.4L700.1 364.6L687.6 330.0L673.1 292.9L660.8 252.2L658.5 209.1L673.7 167.6L709.9 133.4L764.1 111.3L827.8 102.5L891.2 103.7L947.3 108.1L994.4 108.8L1036.5 101.4L1080.0 86.6L1129.5 69.4L1185.6 57.2L1244.2 55.5L1299.5 66.8L1346.9 89.2L1385.3 118.6L1417.0 151.0L1444.9 184.1L1470.1 218.1L1489.8 254.0L1499.2 291.8L1493.6 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1514.8 330.0L1524.2 370.5L1525.1 412.6L1512.8 454.1L1487.4 492.9L1453.2 528.3L1415.2 562.1L1375.7 596.8L1332.9 633.3L1282.8 669.0L1222.3 697.8L1152.7 712.4L1080.0 707.9L1012.6 684.3L957.1 647.6L914.2 607.0L878.6 571.5L840.9 545.7L793.5 528.3L734.6 513.5L669.8 493.9L610.1 464.7L566.7 425.2L546.0 378.7L547.6 330.0L565.3 283.1L590.9 239.3L619.3 197.9L649.8 158.1L685.9 120.6L731.3 88.6L786.9 65.5L849.3 53.4L912.7 50.3L972.0 51.0L1026.5 48.6L1080.0 38.3L1138.9 20.5L1207.4 0.8L1284.4 -11.6L1362.2 -8.4L1429.7 14.5L1477.5 54.8L1501.9 105.9L1507.4 159.1L1503.7 208.5L1500.9 251.9L1505.0 291.3L1514.8 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1540.3 330.0L1561.4 373.9L1590.6 424.7L1612.5 482.7L1613.1 543.1L1585.2 598.4L1530.9 642.2L1459.2 672.1L1380.5 690.4L1302.5 701.9L1227.4 710.8L1153.8 717.9L1080.0 720.6L1006.9 714.3L938.3 696.2L878.1 667.5L827.3 633.1L781.6 599.2L733.0 570.2L674.1 545.6L603.1 520.6L526.9 488.6L459.9 445.0L417.9 390.3L411.9 330.0L442.7 271.9L500.6 222.5L570.0 183.8L635.9 152.5L690.0 122.8L733.0 89.8L772.3 52.3L816.3 13.8L870.7 -19.9L935.3 -43.8L1006.5 -56.6L1080.0 -60.6L1154.2 -60.2L1230.3 -58.4L1309.9 -54.2L1391.5 -43.5L1468.5 -20.5L1530.9 17.8L1569.3 70.1L1580.3 130.0L1569.4 189.6L1549.8 242.8L1536.6 288.4L1540.3 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M1650.6 330.0L1654.8 382.4L1669.3 439.3L1686.7 504.0L1693.2 575.1L1674.2 645.6L1621.7 705.0L1538.5 743.7L1436.7 757.7L1331.8 750.8L1236.0 733.1L1153.5 716.4L1080.0 709.0L1007.4 711.9L929.2 719.6L844.9 723.0L759.5 714.3L680.4 690.5L612.5 653.7L555.3 608.7L504.8 559.9L456.6 508.8L411.4 454.0L375.8 394.2L361.0 330.0L376.3 265.9L423.6 208.2L495.3 162.3L576.4 128.7L651.0 102.1L709.8 73.7L753.5 35.4L791.9 -15.5L838.2 -74.1L902.2 -129.3L985.2 -168.7L1080.0 -183.8L1175.7 -173.2L1263.0 -142.8L1338.4 -101.9L1404.3 -58.9L1465.5 -17.8L1524.3 22.4L1578.4 65.2L1621.6 113.5L1648.1 167.1L1657.0 223.0L1654.4 277.6L1650.6 330.0Z" stroke-opacity="0.28" stroke-width="1.6"/><path d="M1839.7 330.0L1836.1 398.9L1813.2 466.0L1780.3 530.8L1742.2 594.7L1697.0 657.8L1638.6 716.7L1561.8 764.7L1466.9 794.0L1361.6 800.7L1257.2 787.8L1162.7 765.0L1080.0 745.2L1002.4 738.3L918.7 746.7L820.6 763.6L708.0 776.0L591.3 770.9L487.0 740.5L410.4 685.7L368.5 614.4L357.4 537.2L365.2 462.6L378.3 394.0L388.9 330.0L397.7 267.8L411.9 206.1L440.0 146.5L485.7 92.5L546.0 46.3L612.8 6.5L678.6 -32.2L741.5 -75.8L806.4 -127.2L881.7 -182.4L973.4 -230.8L1080.0 -259.2L1191.7 -257.5L1294.2 -223.5L1375.8 -164.4L1433.4 -93.8L1474.5 -26.0L1512.9 30.3L1561.4 74.3L1624.9 112.2L1697.8 152.8L1766.6 202.6L1816.7 262.9L1839.7 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M2000.7 330.0L2019.6 415.6L1986.7 498.2L1911.5 568.4L1813.0 623.0L1710.9 665.1L1617.2 701.9L1533.5 739.2L1453.8 778.2L1369.9 814.6L1278.0 841.6L1179.8 854.6L1080.0 853.9L982.0 845.2L884.3 835.6L781.3 829.2L668.3 823.7L546.9 811.0L428.1 781.3L330.0 728.4L270.2 653.7L257.2 565.9L285.7 477.3L337.4 397.7L388.7 330.0L421.3 270.0L429.6 209.3L422.2 141.4L417.0 65.0L432.0 -14.2L477.3 -87.2L552.2 -146.2L647.8 -188.3L753.0 -216.5L860.8 -236.3L969.4 -251.9L1080.0 -262.1L1192.4 -261.3L1301.5 -242.4L1398.2 -201.9L1474.3 -142.8L1528.2 -74.4L1568.0 -7.8L1608.9 49.0L1666.2 95.7L1746.5 138.9L1842.8 188.5L1935.6 252.0L2000.7 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M2061.7 330.0L2090.6 422.1L2074.0 514.4L2006.0 595.6L1896.0 656.2L1765.0 693.9L1636.9 715.6L1528.2 734.4L1441.7 763.7L1367.2 810.0L1288.8 869.6L1194.0 929.7L1080.0 974.9L953.9 993.4L827.7 982.0L711.3 946.2L608.1 895.8L515.1 839.7L428.0 781.4L347.0 719.4L279.1 650.1L235.4 572.2L224.6 488.7L246.2 406.0L288.5 330.0L332.5 261.9L361.2 196.7L367.8 125.8L360.4 42.4L358.2 -53.4L383.1 -152.5L448.8 -239.5L555.1 -299.4L688.6 -324.1L829.9 -316.2L962.6 -287.4L1080.0 -252.7L1185.3 -223.7L1286.6 -203.8L1389.9 -188.0L1494.7 -167.3L1594.6 -134.3L1681.8 -86.7L1753.8 -27.9L1814.7 36.3L1873.6 102.4L1937.4 170.9L2004.2 245.8L2061.7 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M2079.1 330.0L2058.4 419.2L2030.8 506.4L1987.2 590.2L1919.1 665.4L1825.2 725.9L1714.2 769.1L1599.9 799.1L1494.0 826.5L1399.0 863.2L1306.9 916.2L1204.0 981.9L1080.0 1046.4L935.4 1090.2L783.2 1096.9L643.2 1060.0L533.1 985.7L459.2 890.1L413.9 791.1L380.4 701.6L341.9 625.0L290.5 556.4L231.0 487.5L177.4 412.3L144.7 330.0L140.5 244.4L162.3 159.8L200.1 77.7L243.8 -4.2L290.6 -89.4L346.4 -177.9L422.3 -263.4L526.8 -333.3L658.8 -374.1L806.2 -377.4L951.5 -345.9L1080.0 -292.8L1187.9 -237.5L1283.8 -196.6L1383.5 -177.3L1500.3 -174.0L1636.8 -172.4L1781.8 -155.8L1915.1 -113.6L2017.1 -44.6L2077.7 43.9L2099.5 140.9L2095.3 237.5L2079.1 330.0Z" stroke-opacity="0.28" stroke-width="1.6"/><path d="M2140.8 330.0L2047.9 418.2L1967.7 494.7L1911.9 568.6L1875.1 647.8L1840.1 733.8L1788.9 820.8L1710.8 899.1L1606.6 961.4L1484.6 1006.3L1354.3 1038.7L1219.9 1065.8L1080.0 1090.7L931.8 1109.5L777.4 1111.7L627.8 1085.8L499.7 1025.8L408.4 936.0L358.1 829.8L338.2 724.1L325.6 631.5L295.6 554.9L233.5 487.0L142.9 415.4L45.2 330.0L-29.8 228.9L-56.4 119.2L-24.1 13.4L60.2 -77.6L177.6 -149.4L307.1 -205.1L435.1 -251.9L558.8 -295.0L682.7 -334.1L811.9 -362.6L946.4 -372.6L1080.0 -360.1L1205.3 -328.9L1319.8 -289.6L1429.8 -254.6L1547.5 -230.6L1684.1 -215.0L1839.9 -196.1L2000.7 -159.1L2140.5 -93.9L2231.7 -0.3L2257.7 111.5L2220.6 226.0L2140.8 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/><path d="M2221.7 330.0L2126.1 425.3L2021.2 504.6L1934.4 575.0L1880.3 649.9L1853.4 740.9L1832.2 850.7L1789.3 970.0L1705.4 1080.0L1577.1 1160.8L1416.7 1200.0L1245.0 1197.7L1080.0 1165.3L929.9 1119.1L792.9 1071.8L662.5 1027.8L535.7 982.7L416.5 928.6L314.6 859.9L237.8 777.4L185.4 687.6L146.0 597.8L102.5 511.3L41.9 424.6L-35.1 330.0L-111.4 221.4L-158.7 100.2L-150.6 -22.9L-74.2 -131.3L63.0 -210.3L236.4 -254.1L415.5 -269.6L577.0 -273.1L713.4 -282.7L832.6 -309.2L950.4 -351.3L1080.0 -397.1L1224.5 -430.0L1377.0 -437.4L1526.2 -415.7L1664.1 -370.3L1790.4 -310.9L1910.4 -244.9L2028.2 -173.7L2139.8 -93.6L2231.0 -0.1L2282.4 106.9L2279.4 220.7L2221.7 330.0Z" stroke-opacity="0.12" stroke-width="1.1"/></svg>
+    <p class="a ft pfad nw" style="--x:35;--y:62;opacity:.65"><button class="ft" data-pfad-konto>konto</button> &nbsp;›&nbsp; <a href="bestellungen.html" aria-current="page">meine bestellungen</a> &nbsp; · &nbsp;<button class="ft" data-abmelden style="color:inherit;text-decoration:underline">abmelden</button></p>
+    <p class="a riesig r nur-desktop" data-zaehlen style="--x:1084;--y:80;--w:300;font-size:64rem;line-height:77rem;color:var(--orange);letter-spacing:-2rem">03</p>
+    <p class="a stk c-salbei pre nur-desktop" style="--x:960;--y:186;transform:rotate(8deg)">expeditionen
+bisher</p>
+    <svg class="pfeil" style="left:1072rem;top:275rem;width:57rem" viewBox="0 0 47 45" fill="none" stroke="#D1D3B3"><path d="M1 1C1.2 2 2.8 5 6 9.8C9.2 14.6 17 21 26.3 27.9C31.2 31.6 36.6 33 41.3 36.2C43.3 37.5 40.7 41.5 40.2 42.7C39.2 45 43.9 37.3 45.8 29.7C44.9 27.9 43.3 27.2 42.1 26.4L40.2 25.1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="a h4 c-orange nw" style="--x:56;--y:247">dein expeditionsarchiv</p>
+    <h1 class="a ueL c-weiss nw" style="--x:56;--y:281">meine bestellungen</h1>
+    <svg class="a nur-desktop bs-route" style="--x:56;--y:508;--w:1180;--h:24" viewBox="0 0 1328 24" preserveAspectRatio="none" fill="none"><path d="M6 12C200 4 420 20 620 12S1000 6 1300 12" stroke="#D1D3B3" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
+    <span class="bs-stopp nur-desktop" style="left:50rem;top:513rem"></span>
+    <span class="bs-stopp nur-desktop" style="left:350rem;top:515rem"></span>
+    <span class="bs-stopp nur-desktop" style="left:650rem;top:514rem"></span>
+    <a class="a bs-ziel nur-desktop" href="ausruestung.html" style="--x:1220;--y:492;--w:164"><svg viewBox="0 0 38 50" style="width:28rem;height:37rem"><path d="M19 50S0 33 0 19A19 19 0 0 1 38 19C38 33 19 50 19 50Z" fill="#F43218"/><circle cx="19" cy="19" r="6" fill="#140A08"/></svg><span class="ft">nächstes ziel?</span></a>
+    <div class="a bs-wert" style="--x:56;--y:544"><p class="ft">artikel</p><p class="h4" data-zaehlen>31</p></div>
+    <div class="a bs-wert" style="--x:356;--y:544"><p class="ft">total ausgegeben</p><p class="h4" data-zaehlen>CHF 2’058.15</p></div>
+    <div class="a bs-wert" style="--x:656;--y:544"><p class="ft">letzte lieferung</p><p class="h4">22. oktober 2026</p></div>
+  </section>
+  <section class="sec">
+    <div class="a" style="--y:674;left:auto;right:56rem;display:flex;align-items:center;gap:calc(14 * var(--tu))"><p class="h4 nw">sortieren nach:</p><div class="auswahl" id="sort" data-optionen="neu:neueste zuerst|alt:älteste zuerst|betrag:höchster betrag"></div></div>
+    
+    <div class="bx karte-b" data-datum="20261018" data-betrag="1107.70" style="--x:56;--y:724;--w:1328;--h:244;transition:top .35s">
+      <div class="kb-kopf"><a class="h3 c-braun" href="bestelldetails.html">bestellung #ST-20418</a><span class="status" style="padding-right:calc(20 * var(--tu))"><span class="svg-wrap" data-icon="haken" style="width:10rem;height:10rem"></span>geliefert</span></div>
+      <p class="kb-meta ft o8">18. oktober 2026 &nbsp;·&nbsp; 5 artikel</p>
+      <div class="kb-bilder"><span class="thumb" style="--r:2"><b class="kb-anz">5×</b><img src="bilder/e_kompass.png" alt=""></span><span class="thumb" style="--r:-1"><b class="kb-anz">5×</b><img src="bilder/p_tuch.png" alt=""></span><span class="thumb" style="--r:3"><b class="kb-anz">5×</b><img src="bilder/p_rucksack.png" alt=""></span><span class="thumb" style="--r:-2"><b class="kb-anz">5×</b><img src="bilder/e_erstehilfe.png" alt=""></span><span class="thumb" style="--r:1.5"><b class="kb-anz">5×</b><img src="bilder/e_stirnlampe.png" alt=""></span></div>
+      <div class="kb-summe"><p class="h3 kb-preis">CHF 1’107.70</p></div>
+      <div class="kb-knoepfe"><button class="btn btn--kontur" data-erneut="ST-20418">erneut bestellen</button><a class="btn btn--dunkel" href="bestelldetails.html">details ansehen<i data-icon="pfeil"></i></a></div>
+    </div>
+
+    <div class="bx karte-b" data-datum="20260822" data-betrag="106.30" style="--x:56;--y:968;--w:1328;--h:244;transition:top .35s">
+      <div class="kb-kopf"><a class="h3 c-braun" href="bestelldetails.html">bestellung #IS-69725</a><span class="status" style="padding-right:calc(20 * var(--tu))"><span class="svg-wrap" data-icon="haken" style="width:10rem;height:10rem"></span>geliefert</span></div>
+      <p class="kb-meta ft o8">22. august 2026 &nbsp;·&nbsp; 2 artikel</p>
+      <div class="kb-bilder"><span class="thumb" style="--r:-2.5"><img src="bilder/p_handschuhe.png" alt=""></span><span class="thumb" style="--r:2"><img src="bilder/e_fleece.png" alt=""></span></div>
+      <div class="kb-summe"><p class="h3 kb-preis">CHF 106.30</p></div>
+      <div class="kb-knoepfe"><button class="btn btn--kontur" data-erneut="IS-69725">erneut bestellen</button><a class="btn btn--dunkel" href="bestelldetails.html">details ansehen<i data-icon="pfeil"></i></a></div>
+    </div>
+
+    <div class="bx karte-b" data-datum="20260703" data-betrag="590.85" style="--x:56;--y:1212;--w:1328;--h:244;transition:top .35s">
+      <div class="kb-kopf"><a class="h3 c-braun" href="bestelldetails.html">bestellung #VR-91473</a><span class="status" style="padding-right:calc(20 * var(--tu))"><span class="svg-wrap" data-icon="haken" style="width:10rem;height:10rem"></span>geliefert</span></div>
+      <p class="kb-meta ft o8">3. juli 2026 &nbsp;·&nbsp; 4 artikel</p>
+      <div class="kb-bilder"><span class="thumb" style="--r:-1"><img src="bilder/e_stirnlampe.png" alt=""></span><span class="thumb" style="--r:3"><img src="bilder/e_kompass.png" alt=""></span><span class="thumb" style="--r:-2"><img src="bilder/p_rucksack.png" alt=""></span><span class="thumb" style="--r:1.5"><img src="bilder/e_erstehilfe.png" alt=""></span></div>
+      <div class="kb-summe"><p class="h3 kb-preis">CHF 590.85</p></div>
+      <div class="kb-knoepfe"><button class="btn btn--kontur" data-erneut="VR-91473">erneut bestellen</button><a class="btn btn--dunkel" href="bestelldetails.html">details ansehen<i data-icon="pfeil"></i></a></div>
+    </div>
+    <div class="a linie" style="--x:56;--y:1456;--w:1328;border-top:1.5rem solid rgba(43,21,17,.3)"></div>
+  </section>
+  
+  <section class="sec m-orange" data-m="spalten" style="background:var(--orange)">
+    <div class="bx b-orange" style="--x:0;--y:1556;--w:1440;--h:600"></div>
+    <svg class="topo deko" style="left:0;top:1936rem;width:1440rem;height:220rem" viewBox="0 0 1440 220"><path d="M0 220V150L140 70L230 120L380 0L520 110L610 65L760 160L900 30L1040 130L1160 80L1300 150L1440 100V220H0Z" fill="#140A08" fill-opacity=".14"/><path transform="translate(345 0)" d="M35 0L70 32L53 30L35 46L17 30L0 32L35 0Z" fill="#fff" fill-opacity=".35"/><path transform="translate(870 30)" d="M30 0L60 28L45 26L30 40L15 26L0 28L30 0Z" fill="#fff" fill-opacity=".35"/></svg>
+    <p class="a h4 c-tinte nw" style="--x:56;--y:1666">gipfelangebot</p>
+    <h2 class="a ueL c-tinte nw" style="--x:56;--y:1699">herbstsale</h2>
+    <p class="a ft c-tinte" data-mtext="12 % auf deine nächste bestellung." style="--x:56;--y:1800;--w:447">spare jetzt 12 % auf deine bestellung.<br>code kopieren und im warenkorb einlösen.</p>
+    <div class="a ticket" style="--x:748;--y:1676;--w:635;--h:332;transform:rotate(3deg);box-shadow:0 16rem 40rem rgba(20,10,8,.18)">
+      <p class="h4" style="position:absolute;left:45rem;top:84rem">dein herbstcode</p>
+      <p class="ue" id="code" style="position:absolute;left:41rem;top:104rem;text-transform:none">Ki986kLVp</p>
+      <p class="ft o7" style="position:absolute;left:43rem;top:182rem">gültig bis 31. dezember 2026</p>
+      <div class="tickets"><button class="btn btn--dunkel" data-kopieren>code kopieren</button><button class="btn btn--kontur" data-toast="der code wurde an lenavogt@gmail.com geschickt.">per e-mail</button></div>
+      <div style="position:absolute;right:0;top:0;width:165rem;height:332rem;background:var(--salbei);border-left:2rem dashed rgba(43,21,17,.5)"></div>
+      <span style="position:absolute;right:150rem;top:-15rem;width:30rem;height:30rem;border-radius:50%;background:var(--orange)"></span>
+      <span style="position:absolute;right:150rem;bottom:-15rem;width:30rem;height:30rem;border-radius:50%;background:var(--orange)"></span>
+      <p class="stk c" style="position:absolute;right:0;top:146rem;width:165rem;color:var(--braun)">-12 %</p>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script>
+document.addEventListener("click", e => { const b = e.target.closest("[data-kopieren]"); if (!b) return;
+  try { navigator.clipboard.writeText("Ki986kLVp"); } catch (x) {}
+  toast("code «Ki986kLVp» kopiert – im checkout einlösen."); });
+const NACH = { "ST-20418": { kompass: 5, tuch: 5, rucksack: 5, erstehilfe: 5, stirnlampe: 5 }, "IS-69725": { handschuhe: 1, fleecejacke: 1 }, "VR-91473": { stirnlampe: 1, kompass: 1, rucksack: 1, erstehilfe: 1 } };
+function seiteStart() {
+  document.getElementById("sort").addEventListener("wahl", e => {
+    const k = [...document.querySelectorAll(".karte-b")];
+    k.sort((a, b) => e.detail === "alt" ? a.dataset.datum - b.dataset.datum : e.detail === "betrag" ? b.dataset.betrag - a.dataset.betrag : b.dataset.datum - a.dataset.datum);
+    k.forEach((el, i) => { el.style.setProperty("--y", 724 + i * 244); el.style.order = Math.round((724 + i * 244) / 12) * 10000; });
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-erneut]"); if (!b) return;
+  Object.entries(NACH[b.dataset.erneut]).forEach(([id, n]) => Korb.add(id, n)); oeffne("korb"); });</script>
+<script>
+/* anhänger pendeln beim drüberfahren – wie bei den bestelldetails */
+(function () {
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const st = [...document.querySelectorAll(".kb-bilder .thumb")].map(t => ({ t, basis: parseFloat(t.style.getPropertyValue("--r")) || 0, a: 0, v: 0 }));
+  st.forEach(o => { o.a = o.basis;
+    o.t.addEventListener("mousemove", e => { o.v = Math.max(-2.2, Math.min(2.2, o.v + e.movementX * 0.05)); });
+    o.t.addEventListener("mouseenter", e => { o.v += (e.offsetX < o.t.offsetWidth / 2 ? 1 : -1) * 1.2; }); });
+  if (ruhig) return;
+  (function schritt() { st.forEach(o => { o.v += -(o.a - o.basis) * 0.035; o.v *= 0.94; o.a = Math.max(o.basis - 11, Math.min(o.basis + 11, o.a + o.v)); o.t.style.setProperty("--r", o.a.toFixed(3)); }); requestAnimationFrame(schritt); })();
+})();
+</script>
+</body>
+</html>

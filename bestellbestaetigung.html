@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bestellung bestätigt – statio</title>
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+<style>
+  .punkt { position: absolute; border-radius: 50%; }
+</style>
+</head>
+<body data-seite="bestaetigung">
+<div id="nav"></div>
+
+<main class="cv" style="height:1024rem">
+  <section class="sec m-braun">
+    <div class="bx b-braun" style="--x:737;--y:-17;--w:703;--h:1041"></div>
+    <img class="a img voll m-kurz" src="bilder/b_hero.jpg" alt="ausrüstung unterwegs" style="--x:-75;--y:-7;--w:812;--h:1031">
+    <div class="punkt b-orange nur-desktop" style="left:790rem;top:140rem;width:88rem;height:88rem;display:grid;place-items:center"><span class="svg-wrap" data-icon="haken" style="width:36rem;height:36rem;color:var(--tinte)"></span></div>
+    <p class="a h4 c-salbei nw" id="nummer" style="--x:898;--y:172">bestellung #ST-20482 &nbsp;·&nbsp; bestätigt</p>
+    <h1 class="a ue c-salbei nw" style="--x:786;--y:250;font-size:52rem;line-height:58rem">deine ausrüstung<br>ist unterwegs</h1>
+    <p class="a ft" id="mail-text" style="--x:786;--y:396;--w:560;color:rgba(255,255,255,.9)">eine bestätigung haben wir an deine e-mail-adresse geschickt.</p>
+
+    <!-- verlauf -->
+    <div class="bx nur-desktop" style="--x:804;--y:626;--w:276;--h:2;background:var(--orange)"></div>
+    <div class="bx nur-desktop" style="--x:1092;--y:626;--w:268;--h:2;background:repeating-linear-gradient(90deg,rgba(209,211,179,.6) 0 4rem,transparent 4rem 10rem)"></div>
+    <div class="punkt b-orange nur-desktop" style="left:791rem;top:616rem;width:22rem;height:22rem;display:grid;place-items:center"><span class="svg-wrap" data-icon="haken" style="width:12rem;height:12rem;color:var(--tinte)"></span></div>
+    <div class="punkt nur-desktop status-puls" style="left:1072rem;top:617rem;width:20rem;height:20rem;background:var(--braun);box-shadow:inset 0 0 0 2rem var(--orange);display:grid;place-items:center"><span class="punkt b-orange" style="position:static;width:9rem;height:9rem"></span></div>
+    <div class="punkt nur-desktop" style="left:1352rem;top:617rem;width:20rem;height:20rem;background:var(--braun);box-shadow:inset 0 0 0 2rem var(--salbei)"></div>
+    <div class="a c m-weg" style="--x:727;--y:651;--w:150"><p class="h4 c-weiss">bestellt</p><p class="ft" style="color:rgba(209,211,179,.8);margin-top:calc(4 * var(--tu))">23. nov</p></div>
+    <div class="a c m-weg" style="--x:1007;--y:651;--w:150"><p class="h4 c-orange">unterwegs</p><p class="ft" style="color:rgba(209,211,179,.8);margin-top:calc(4 * var(--tu))">jetzt</p></div>
+    <div class="a c m-weg" style="--x:1262;--y:651;--w:140;text-align:right"><p class="h4 c-salbei">angekommen</p><p class="ft" id="bis" style="color:rgba(209,211,179,.8);margin-top:calc(4 * var(--tu))">bis 27. nov</p></div>
+
+    <div class="bx nur-desktop" style="--x:790;--y:452;--w:584;--h:2;background:rgba(209,211,179,.35)"></div>
+    <p class="a ft nw" style="--x:790;--y:466;color:rgba(209,211,179,.8)">voraussichtliche lieferung</p>
+    <p class="a h4 c-weiss r nw" id="datum" style="--x:974;--y:464;--w:400">27. november 2026</p>
+    <div class="bx nur-desktop" style="--x:790;--y:498;--w:584;--h:2;background:rgba(209,211,179,.35)"></div>
+    <p class="a ft nw" style="--x:790;--y:512;color:rgba(209,211,179,.8)">lieferadresse</p>
+    <p class="a h4 c-weiss r nw" id="adresse" style="--x:974;--y:510;--w:400">grünfeldstrasse 8, 6528 seerose</p>
+    <div class="bx nur-desktop" style="--x:790;--y:544;--w:584;--h:2;background:rgba(209,211,179,.35)"></div>
+
+    <a class="a btn btn--primaer" href="bestelldetails.html" style="--x:790;--y:755">bestellung ansehen<i data-icon="pfeil"></i></a>
+    <a class="a btn btn--kontur-hell" href="ausruestung.html" style="--x:1026;--y:755">weiter einkaufen<i data-icon="pfeil"></i></a>
+    <a class="a ft c-salbei nw" href="einsteiger.html#checkliste" style="--x:792;--y:813">erste tour? zur checkliste für einsteiger →</a>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script>
+function seiteStart() {
+  const b = speicher.lesen("statio-bestellung", null); if (!b) return;
+  document.getElementById("adresse").textContent = b.adresse;
+  document.getElementById("mail-text").textContent = `eine bestätigung haben wir an ${b.mail} geschickt.`;
+  if (b.versand === "16.90") { document.getElementById("datum").textContent = "25. november 2026"; document.getElementById("bis").textContent = "bis 25. nov"; }
+  if (b.versand === "0") { document.querySelector("h1").innerHTML = "deine ausrüstung<br>wartet auf dich"; document.getElementById("datum").textContent = "abholbereit ab 24. november"; }
+}
+</script>
+</body>
+</html>
