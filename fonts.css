@@ -9,3 +9,12 @@
    ========================================================= */
 
 /* @import url("https://use.typekit.net/xxxxxxx.css"); */
+
+/* =========================================================
+   kleine korrekturen (gelten auf allen seiten)
+   ========================================================= */
+/* schliessen-knopf bleibt immer rund */
+.schliessen { flex: none; aspect-ratio: 1; }
+/* preise ohne zeilenumbruch */
+.posten__rechts .h4, .posten3 .nw, .preis, .kb-preis, .m-karte__preis, .mh-karte__preis { white-space: nowrap; }
+.posten__rechts { text-align: right; }
