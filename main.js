@@ -5,35 +5,35 @@
 
 /* ---------- produktdaten (einheitlich über alle seiten) ---------- */
 const PRODUKTE = {
-  regenjacke:       { name: "regenjacke", text: "leichte, wasserdichte jacke", preis: 89.90, bild: "bilder/p_regenjacke.png", link: "produktdetails.html" },
-  rucksack:         { name: "expeditionsrucksack", text: "wasserdicht, mit viel stauraum", preis: 180.00, bild: "bilder/p_rucksack.png" },
-  muetze:           { name: "wärmmütze", text: "wärmhaltende mütze", preis: 90.90, bild: "bilder/p_muetze.png" },
-  longsleeve:       { name: "thermo-longsleeve", text: "wärmhaltendes longsleeve", preis: 90.95, bild: "bilder/p_longsleeve.png" },
-  regenhose:        { name: "regenhose", text: "leichte, wasserfeste regenhose", preis: 140.00, bild: "bilder/p_regenhose.png" },
-  trekkingschuh:    { name: "trekkingschuh", text: "robuster wanderschuh", preis: 189.90, bild: "bilder/p_trekkingschuh.png" },
-  isojacke:         { name: "isolationsjacke", text: "wärmende isolationsjacke", preis: 245.30, bild: "bilder/p_isojacke.png" },
-  handschuhe:       { name: "griffhandschuhe", text: "robuste handschuhe mit verstärkung", preis: 49.00, bild: "bilder/p_handschuhe.png" },
-  kappe:            { name: "expeditionskappe", text: "leichte expeditionskappe mit uv-schutz", preis: 39.60, bild: "bilder/p_kappe.png" },
-  seil:             { name: "expeditionsseil 60\u00a0m", text: "belastbares expeditionsseil", preis: 180.90, bild: "bilder/a_seil.jpg" },
-  tuch:             { name: "multifunktionstuch", text: "vielseitig als schal, kopfschutz, maske.", preis: 19.90, bild: "bilder/p_tuch.png" },
-  paket:            { name: "einsteiger-paket", text: "alles, was du für deine erste tour brauchst.", preis: 184.00, bild: "bilder/e_paket.png", link: "paketdetails.html" },
-  moskitonetz:      { name: "moskitonetz", text: "schützt vor insekten.", preis: 89.90, bild: "bilder/e_moskitonetz.png" },
-  erstehilfe:       { name: "erste-hilfe-set", text: "für den notfall vorbereitet.", preis: 34.90, bild: "bilder/e_erstehilfe.png" },
-  stirnlampe:       { name: "stirnlampe", text: "freie sicht, auch nachts.", preis: 44.90, bild: "bilder/e_stirnlampe.png" },
-  drybag:           { name: "dry bag", text: "alles bleibt trocken.", preis: 29.90, bild: "bilder/e_drybag.png" },
-  kompass:          { name: "kompass", text: "immer die richtige richtung.", preis: 19.90, bild: "bilder/e_kompass.png" },
-  tarp:             { name: "tarp", text: "schutz bei jedem wetter.", preis: 59.40, bild: "bilder/e_tarp.png" },
-  wasserfilter:     { name: "wasserfilter", text: "sauberes wasser, überall.", preis: 55.00, bild: "bilder/e_wasserfilter.png" },
-  fleecejacke:      { name: "fleecejacke", text: "wärme für kühle momente.", preis: 57.30, bild: "bilder/e_fleece.png" },
-  messingschale:    { name: "messingschale aru", text: "fundstück nr. 001", preis: 680.00, bild: "bilder/f_messingschale.png", fund: true, link: "fundstueckdetails.html" },
-  feldspaten:       { name: "feldspaten tefé", text: "fundstück nr. 002", preis: 760.40, bild: "bilder/f_feldspaten.png", fund: true },
-  buegelkanne:      { name: "bügelkanne ucayali", text: "fundstück nr. 003", preis: 1240.00, bild: "bilder/f_buegelkanne.png", fund: true },
-  feldstecher:      { name: "messing-feldstecher", text: "fundstück nr. 004", preis: 420.00, bild: "bilder/f_feldstecher.png", fund: true },
-  ammonit:          { name: "ammonit marañón", text: "fundstück nr. 005", preis: 980.00, bild: "bilder/f_ammonit.png", fund: true },
-  schere:           { name: "eisenschere aruma", text: "fundstück nr. 006", preis: 540.00, bild: "bilder/f_schere.png", fund: true },
-  schriftrolle:     { name: "schriftrolle iquitos", text: "fundstück nr. 007", preis: 890.00, bild: "bilder/f_schriftrolle.png", fund: true },
-  handtrommel:      { name: "handtrommel napo", text: "fundstück nr. 008", preis: 360.00, bild: "bilder/f_handtrommel.png", fund: true },
-  buegelsaege:      { name: "bügelsäge madeira", text: "fundstück nr. 009", preis: 620.20, bild: "bilder/f_buegelsaege.png", fund: true },
+  regenjacke:       { name: "regenjacke", text: "leichte, wasserdichte jacke", preis: 89.90, bild: "p_regenjacke.png", link: "produktdetails.html" },
+  rucksack:         { name: "expeditionsrucksack", text: "wasserdicht, mit viel stauraum", preis: 180.00, bild: "p_rucksack.png" },
+  muetze:           { name: "wärmmütze", text: "wärmhaltende mütze", preis: 90.90, bild: "p_muetze.png" },
+  longsleeve:       { name: "thermo-longsleeve", text: "wärmhaltendes longsleeve", preis: 90.95, bild: "p_longsleeve.png" },
+  regenhose:        { name: "regenhose", text: "leichte, wasserfeste regenhose", preis: 140.00, bild: "p_regenhose.png" },
+  trekkingschuh:    { name: "trekkingschuh", text: "robuster wanderschuh", preis: 189.90, bild: "p_trekkingschuh.png" },
+  isojacke:         { name: "isolationsjacke", text: "wärmende isolationsjacke", preis: 245.30, bild: "p_isojacke.png" },
+  handschuhe:       { name: "griffhandschuhe", text: "robuste handschuhe mit verstärkung", preis: 49.00, bild: "p_handschuhe.png" },
+  kappe:            { name: "expeditionskappe", text: "leichte expeditionskappe mit uv-schutz", preis: 39.60, bild: "p_kappe.png" },
+  seil:             { name: "expeditionsseil 60\u00a0m", text: "belastbares expeditionsseil", preis: 180.90, bild: "a_seil.jpg" },
+  tuch:             { name: "multifunktionstuch", text: "vielseitig als schal, kopfschutz, maske.", preis: 19.90, bild: "p_tuch.png" },
+  paket:            { name: "einsteiger-paket", text: "alles, was du für deine erste tour brauchst.", preis: 184.00, bild: "e_paket.png", link: "paketdetails.html" },
+  moskitonetz:      { name: "moskitonetz", text: "schützt vor insekten.", preis: 89.90, bild: "e_moskitonetz.png" },
+  erstehilfe:       { name: "erste-hilfe-set", text: "für den notfall vorbereitet.", preis: 34.90, bild: "e_erstehilfe.png" },
+  stirnlampe:       { name: "stirnlampe", text: "freie sicht, auch nachts.", preis: 44.90, bild: "e_stirnlampe.png" },
+  drybag:           { name: "dry bag", text: "alles bleibt trocken.", preis: 29.90, bild: "e_drybag.png" },
+  kompass:          { name: "kompass", text: "immer die richtige richtung.", preis: 19.90, bild: "e_kompass.png" },
+  tarp:             { name: "tarp", text: "schutz bei jedem wetter.", preis: 59.40, bild: "e_tarp.png" },
+  wasserfilter:     { name: "wasserfilter", text: "sauberes wasser, überall.", preis: 55.00, bild: "e_wasserfilter.png" },
+  fleecejacke:      { name: "fleecejacke", text: "wärme für kühle momente.", preis: 57.30, bild: "e_fleece.png" },
+  messingschale:    { name: "messingschale aru", text: "fundstück nr. 001", preis: 680.00, bild: "f_messingschale.png", fund: true, link: "fundstueckdetails.html" },
+  feldspaten:       { name: "feldspaten tefé", text: "fundstück nr. 002", preis: 760.40, bild: "f_feldspaten.png", fund: true },
+  buegelkanne:      { name: "bügelkanne ucayali", text: "fundstück nr. 003", preis: 1240.00, bild: "f_buegelkanne.png", fund: true },
+  feldstecher:      { name: "messing-feldstecher", text: "fundstück nr. 004", preis: 420.00, bild: "f_feldstecher.png", fund: true },
+  ammonit:          { name: "ammonit marañón", text: "fundstück nr. 005", preis: 980.00, bild: "f_ammonit.png", fund: true },
+  schere:           { name: "eisenschere aruma", text: "fundstück nr. 006", preis: 540.00, bild: "f_schere.png", fund: true },
+  schriftrolle:     { name: "schriftrolle iquitos", text: "fundstück nr. 007", preis: 890.00, bild: "f_schriftrolle.png", fund: true },
+  handtrommel:      { name: "handtrommel napo", text: "fundstück nr. 008", preis: 360.00, bild: "f_handtrommel.png", fund: true },
+  buegelsaege:      { name: "bügelsäge madeira", text: "fundstück nr. 009", preis: 620.20, bild: "f_buegelsaege.png", fund: true },
 };
 const GRATIS_AB = 330;
 const VERSAND = 6.90;
@@ -203,7 +203,7 @@ function navHTML(seite, dunkel) {
   const l = (h, t, k) => `<a href="${h}" class="nav-txt ${seite === k ? "aktiv" : ""}">${t}</a>`;
   return `
   <header class="nav ${dunkel ? "nav--dunkel" : ""}">
-    <a href="index.html" class="nav__logo" aria-label="statio – zur startseite"><img src="bilder/wortmarke.png" alt="statio"></a>
+    <a href="index.html" class="nav__logo" aria-label="statio – zur startseite"><img src="wortmarke.png" alt="statio"></a>
     <nav class="nav__links" id="nav-links">
       ${l("einsteiger.html", "einsteiger", "einsteiger")}
       ${l("ausruestung.html", "ausrüstung", "ausruestung")}
@@ -236,7 +236,7 @@ function footerHTML() {
     <div class="footer__sp" style="left:907rem"><p class="kopf">service</p><a href="hilfe.html#versand">versand</a><a href="hilfe.html#rueckgabe">rückgabe</a><a href="hilfe.html">hilfe &amp; support</a></div>
     <div class="footer__sp" style="left:1153rem"><p class="kopf">statio</p><a href="ueber-uns.html">über uns</a><a href="ueber-uns.html#impressum">impressum</a><a href="ueber-uns.html#datenschutz">datenschutz</a></div>
     <p class="footer__copy">© Noemi Egli 2026</p>
-    <img class="footer__wort" src="bilder/wortmarke.png" alt="">
+    <img class="footer__wort" src="wortmarke.png" alt="">
   </footer>`;
 }
 function korbHTML() {
