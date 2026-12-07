@@ -5,14 +5,14 @@
    Mobil (< 820 px): dieselben inhalte untereinander.
    ========================================================= */
 
-/* ersatzschriften (lokal mitgeliefert). sobald der adobe-fonts-link in css/fonts.css steht, werden automatisch die originalschriften verwendet. */
-@font-face { font-family: "statio-text"; src: url(../fonts/text-ersatz-regular.woff2) format("woff2"); font-weight: 100 600; font-display: swap; }
-@font-face { font-family: "statio-text"; src: url(../fonts/text-ersatz-bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+/* ersatzschriften (lokal mitgeliefert). sobald der adobe-fonts-link in fonts.css steht, werden automatisch die originalschriften verwendet. */
+@font-face { font-family: "statio-text"; src: url(text-ersatz-regular.woff2) format("woff2"); font-weight: 100 600; font-display: swap; }
+@font-face { font-family: "statio-text"; src: url(text-ersatz-bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
 /* für eingabefelder: mehr oberlänge, damit ziffern und umlaute unter windows nicht oben abgeschnitten werden */
-@font-face { font-family: "statio-feld"; src: url(../fonts/text-ersatz-regular.woff2) format("woff2"); font-weight: 100 600; ascent-override: 100%; descent-override: 28%; line-gap-override: 0%; }
-@font-face { font-family: "statio-feld"; src: url(../fonts/text-ersatz-bold.woff2) format("woff2"); font-weight: 700 900; ascent-override: 100%; descent-override: 28%; line-gap-override: 0%; }
-@font-face { font-family: "statio-kopf"; src: url(../fonts/kopf-ersatz.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "statio-titel"; src: url(../fonts/titel-ersatz.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
+@font-face { font-family: "statio-feld"; src: url(text-ersatz-regular.woff2) format("woff2"); font-weight: 100 600; ascent-override: 100%; descent-override: 28%; line-gap-override: 0%; }
+@font-face { font-family: "statio-feld"; src: url(text-ersatz-bold.woff2) format("woff2"); font-weight: 700 900; ascent-override: 100%; descent-override: 28%; line-gap-override: 0%; }
+@font-face { font-family: "statio-kopf"; src: url(kopf-ersatz.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "statio-titel"; src: url(titel-ersatz.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
 
 :root {
   --braun: #2B1511;

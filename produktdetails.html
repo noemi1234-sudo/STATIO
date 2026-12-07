@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>regenjacke – statio</title>
-<link rel="icon" type="image/png" href="bilder/favicon.png">
-<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 <script>
 /* produkt aus der adresse: inhalt erst zeigen, wenn das richtige produkt eingesetzt ist (kein aufblitzen) */
 (function () { var p = new URLSearchParams(location.search).get("p");
@@ -15,8 +15,8 @@
 </script>
 <style>html.lade main, html.lade #footer, html.lade .footer { visibility: hidden; }@media (max-width: 820px) { .groessen { width: 100% !important; } }
 </style>
-<script src="js/masken.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="masken.js" defer></script>
+<script src="main.js" defer></script>
 <style>
   .kauf { display: flex; flex-direction: column; align-items: flex-start; gap: calc(20 * var(--tu)); }
   .kauf .bew-kurz { margin-top: calc(-6 * var(--tu)); }
@@ -59,7 +59,7 @@
 
   <section class="sec">
     <p class="a ft pfad c-schwarz nw" style="--x:35;--y:62"><a href="ausruestung.html">ausrüstung</a> &nbsp;›&nbsp; <a href="" id="pd-pfad" aria-current="page">regenjacke</a></p>
-    <img class="a fit" id="pd-bild" src="bilder/pd_main.png" alt="regenjacke" style="--x:225;--y:162;--w:552;--h:690">
+    <img class="a fit" id="pd-bild" src="pd_main.png" alt="regenjacke" style="--x:225;--y:162;--w:552;--h:690">
     <div class="dreh-schatten nur-desktop" id="dreh-schatten" style="left:300rem;top:832rem;width:400rem;height:40rem"></div>
     <div id="pd-sticker">
     <p class="a stk c-salbei pre" style="--x:275;--y:196;--w:236">brand
@@ -95,7 +95,7 @@ aktiv</p>
 
   <!-- details -->
   <section class="sec">
-    <img class="a img" id="pd-detail" src="bilder/pd_details.jpg" alt="regenjacke im detail" style="--x:0;--y:991;--w:868;--h:868">
+    <img class="a img" id="pd-detail" src="pd_details.jpg" alt="regenjacke im detail" style="--x:0;--y:991;--w:868;--h:868">
     <p class="a ft c-schwarz" style="--x:911;--y:1052;font-weight:700">für wen?</p>
     <p class="a ft c-schwarz" id="pd-fuer" style="--x:1115;--y:1052;--w:290">für abenteurer, reisende und outdoor-fans.</p>
     <div class="a linie" style="--x:911;--y:1099;--w:494"></div>
@@ -145,7 +145,7 @@ aktiv</p>
 /* inhalte je produkt – die seite zeigt immer das angeklickte produkt (?p=id) */
 const KLEIDER = ["xs", "s", "m", "l", "xl"];
 const PD = {
-  regenjacke: { haupt: "bilder/pd_main.png", detail: "bilder/pd_details.jpg", sticker: true, note: "4.8", bew: 16, gewicht: "ca. 450g", groessen: KLEIDER, schnitt: true },
+  regenjacke: { haupt: "pd_main.png", detail: "pd_details.jpg", sticker: true, note: "4.8", bew: 16, gewicht: "ca. 450g", groessen: KLEIDER, schnitt: true },
   rucksack: { note: "4.7", bew: 23, gewicht: "ca. 1.9 kg", groessen: ["45 l", "60 l"], einsatz: "mehrtägige touren, expeditionen",
     text: "unser expeditionsrucksack ist für lange tage im dichten grün gebaut: wasserdichtes material, ein tragesystem, das auch bei schwerer last bequem bleibt, und genug stauraum für alles, was du auf mehrtägigen touren brauchst.",
     beschr: "der rucksack besteht aus robustem, wasserdichtem gewebe und verschweissten nähten, damit deine ausrüstung auch bei tropischem starkregen trocken bleibt. das gepolsterte, belüftete rückenteil verteilt das gewicht gleichmässig und sorgt für luftzirkulation.<br><br>mehrere aussentaschen, befestigungsschlaufen und ein separates bodenfach halten alles griffbereit und geordnet – ideal für dschungeltouren, expeditionen und lange wanderungen." },
@@ -158,19 +158,19 @@ const PD = {
   regenhose: { note: "4.5", bew: 14, gewicht: "ca. 320g", groessen: KLEIDER, schnitt: true, einsatz: "dschungel, tropen, starkregen",
     text: "die leichte regenhose schützt dich zuverlässig vor nässe und schlamm. sie ist schnell übergezogen und lässt sich kompakt im rucksack verstauen.",
     beschr: "wasserdichtes, atmungsaktives material hält regen draussen und lässt körperfeuchtigkeit entweichen. seitliche reissverschlüsse am bein machen das an- und ausziehen auch mit schuhen einfach.<br><br>verstärkte bereiche an knie und saum halten dichtem unterholz und nassem boden stand." },
-  trekkingschuh: { detail: "bilder/h_schuh.jpg", note: "4.8", bew: 27, gewicht: "ca. 1.1 kg (paar)", groessen: ["38", "39", "40", "41", "42", "43", "44", "45", "46"], einsatz: "trekking, schlamm, unebenes gelände", gtab: "grössentabelle: 40 = 25.5 cm, 42 = 26.5 cm, 44 = 28 cm fusslänge.",
+  trekkingschuh: { detail: "h_schuh.jpg", note: "4.8", bew: 27, gewicht: "ca. 1.1 kg (paar)", groessen: ["38", "39", "40", "41", "42", "43", "44", "45", "46"], einsatz: "trekking, schlamm, unebenes gelände", gtab: "grössentabelle: 40 = 25.5 cm, 42 = 26.5 cm, 44 = 28 cm fusslänge.",
     text: "der trekkingschuh gibt dir halt auf rutschigen wurzeln, steinigen pfaden und nassem boden. robust gebaut, wasserabweisend und bequem auch nach vielen kilometern.",
     beschr: "die griffige profilsohle sorgt für sicheren tritt auf nassem und unebenem untergrund. das wasserabweisende obermaterial und die gepolsterte zunge schützen vor nässe und druckstellen.<br><br>eine stabile fersenkappe und eine dämpfende zwischensohle machen den schuh ideal für lange etappen mit gepäck." },
-  isojacke: { detail: "bilder/k_isojacke.jpg", note: "4.9", bew: 19, gewicht: "ca. 380g", groessen: KLEIDER, schnitt: true, einsatz: "kühle nächte, höhenlagen, camp",
+  isojacke: { detail: "k_isojacke.jpg", note: "4.9", bew: 19, gewicht: "ca. 380g", groessen: KLEIDER, schnitt: true, einsatz: "kühle nächte, höhenlagen, camp",
     text: "die isolationsjacke wärmt zuverlässig, wenn es kühl wird – leicht, komprimierbar und ideal als wärmende schicht für abende im camp und frühe aufbrüche.",
     beschr: "die leichte isolierung speichert körperwärme auch bei feuchtigkeit. das winddichte aussenmaterial hält kalte luft draussen, während die jacke angenehm atmungsaktiv bleibt.<br><br>sie lässt sich klein in die eigene tasche packen und ist damit immer griffbereit im rucksack." },
   handschuhe: { note: "4.6", bew: 8, gewicht: "ca. 120g (paar)", groessen: ["s", "m", "l", "xl"], einsatz: "klettern, seilarbeit, unterholz",
     text: "die griffhandschuhe schützen deine hände bei seilarbeit, kletterpassagen und im dichten unterholz – mit verstärkten zonen und sicherem grip.",
     beschr: "verstärkungen an handfläche und fingern sorgen für halt und schutz vor abrieb. das atmungsaktive obermaterial verhindert, dass die hände im feuchtwarmen klima schwitzen.<br><br>ein verstellbarer klettverschluss am handgelenk hält die handschuhe sicher an ihrem platz." },
-  kappe: { detail: "bilder/k_kappe.jpg", note: "4.7", bew: 12, gewicht: "ca. 80g", groessen: ["s/m", "l/xl"], einsatz: "sonne, hitze, tropen",
+  kappe: { detail: "k_kappe.jpg", note: "4.7", bew: 12, gewicht: "ca. 80g", groessen: ["s/m", "l/xl"], einsatz: "sonne, hitze, tropen",
     text: "die leichte expeditionskappe mit uv-schutz schützt kopf und nacken vor sonne und hitze – schnelltrocknend und angenehm luftig.",
     beschr: "das schnelltrocknende material mit uv-schutz hält sonne ab und bleibt auch bei hoher luftfeuchtigkeit angenehm. belüftungszonen sorgen für luftzirkulation am kopf.<br><br>ein abnehmbarer nackenschutz und ein verstellbares band machen die kappe zum idealen begleiter in den tropen." },
-  seil: { detail: "bilder/a_seil.jpg", note: "4.9", bew: 7, gewicht: "ca. 3.9 kg", groessen: ["60 m"], einsatz: "flussquerungen, sicherung, camp", fuer: "für erfahrene abenteurer und expeditionsteams.",
+  seil: { detail: "a_seil.jpg", note: "4.9", bew: 7, gewicht: "ca. 3.9 kg", groessen: ["60 m"], einsatz: "flussquerungen, sicherung, camp", fuer: "für erfahrene abenteurer und expeditionsteams.",
     text: "das expeditionsseil ist belastbar, abriebfest und für den einsatz in feuchter umgebung gemacht – zum sichern, für flussquerungen und den aufbau im camp.",
     beschr: "der robuste kern und der abriebfeste mantel halten hohen belastungen stand. eine imprägnierung reduziert die wasseraufnahme, damit das seil auch nass leicht und handlich bleibt.<br><br>mit 60 m länge bist du für querungen, sicherungen und den lageraufbau gut ausgerüstet." },
 };
@@ -239,7 +239,7 @@ const STICK = {
 function stickerSetzen(hb, id) {
   const cfg = STICK[id], box = { x: 170, y: 190, w: 560, h: 650 };
   const $ = x => document.getElementById(x);
-  hb.src = "bilder/pd_" + id + ".png";
+  hb.src = "pd_" + id + ".png";
   const unten = cfg.fade === "unten", oben = cfg.fade === "oben";
   hb.style.cssText = `--x:${box.x};--y:${box.y};--w:${box.w};--h:${box.h};object-position:${unten ? "50% 100%" : oben ? "50% 0%" : "50% 50%"}`;
   const maske = { unten: "linear-gradient(180deg,#000 82%,transparent 100%)", oben: "linear-gradient(0deg,#000 85%,transparent 100%)", rechts: "linear-gradient(90deg,#000 80%,transparent 100%)" }[cfg.fade];
@@ -370,7 +370,7 @@ function seiteStart() {
   document.querySelectorAll("[data-anz]").forEach(b => b.onclick = () => { anz = Math.max(1, anz + +b.dataset.anz); $("anz").textContent = anz; });
   document.querySelectorAll("[data-schnitt]").forEach(b => b.onclick = () => $("toggle").classList.toggle("herren", b.dataset.schnitt === "herren"));
   // farbwahl färbt das model um
-  const basis = id === "regenjacke" ? "bilder/pd_main" : "bilder/pd_" + id;
+  const basis = id === "regenjacke" ? "pd_main" : "pd_" + id;
   if (id === "regenjacke" || (STICK[id] && !STICK[id].nofarbe)) ["salbei", "schwarz"].forEach(f => { const i = new Image(); i.src = basis + "_" + f + ".png"; });
   document.querySelectorAll("[data-farbe]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-farbe]").forEach(x => x.classList.toggle("an", x === b));
     if (id !== "regenjacke" && (!STICK[id] || STICK[id].nofarbe)) return;
