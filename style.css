@@ -1037,4 +1037,12 @@ a.kachel:hover img, .kachel:hover + img.zoom { transform: scale(1.03); }
   /* persönliche daten: werte nicht wie eingabefelder behandeln */
   html body input.sx-wert:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { height: auto !important; padding: 6px 0 !important; width: 62% !important; font-size: 14px !important; text-overflow: ellipsis; }
   html body .edit input.sx-wert:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { padding: 8px 12px !important; }
+  /* startseite: titelbild wie desktop, versand-band mittig */
+  html body .mh-hero::after { background: linear-gradient(180deg, rgba(20,10,8,0) 55%, rgba(20,10,8,.6) 100%) !important; }
+  html body .mh-hero__text { bottom: 24px !important; }
+  html body .mh-hero__klein { font-size: 15px !important; margin: 0 0 10px !important; }
+  html body .mh-hero .mh-knoepfe { margin-top: 0 !important; }
+  html body .mh-vorteile { justify-content: center !important; gap: 16px !important; font-size: 12px !important; padding: 0 12px !important; }
+  html body .mh-vorteile li { gap: 6px !important; }
+  html body .mh-vorteile svg { width: 13px !important; height: 13px !important; }
 }
