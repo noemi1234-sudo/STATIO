@@ -969,4 +969,30 @@ a.kachel:hover img, .kachel:hover + img.zoom { transform: scale(1.03); }
 
   /* fundstücke: salbeifarbene kachel wieder da */
   html body[data-seite="fundstuecke"] .liste .liste__bild, html body[data-seite="fundstuecke"] #liste .liste__bild, html body .liste--4 .liste__bild { background: var(--salbei) !important; }
+
+  /* ---------- knöpfe: ein einheitliches format ---------- */
+  html body .btn, html body .cv .btn, html body .cv a.btn, html body .btn-alt:not(.anzahl), html body .cv .btn-alt:not(.anzahl), html body .cv a.btn-alt, html body .cv .a.btn-alt:not(.anzahl),
+  html body .footer__anmelden, html body .mz__korb {
+    height: 44px !important; min-height: 44px !important; padding: 0 20px !important; align-items: center !important; justify-content: center !important;
+    font-family: var(--f-kopf) !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.4px !important; box-shadow: none !important; }
+  html body .btn-alt.anzahl { height: 44px !important; font-size: 15px !important; }
+  html body .mz__korb { width: 44px !important; padding: 0 !important; }
+  html body .btn i, html body .btn-alt i, html body .btn svg, html body .btn-alt svg { margin: 0 0 0 8px !important; width: 16px !important; height: 16px !important; }
+  /* auswahl / sortieren */
+  html body .auswahl__knopf { height: 44px !important; font-size: 14px !important; padding: 0 16px !important; }
+  /* chips */
+  html body .chip, html body .chip--etikett { height: 34px !important; padding: 0 14px !important; font-size: 13px !important; display: inline-flex !important; align-items: center !important; }
+
+  /* ---------- eingabefelder: einheitlich 48 px, 16 px (kein zoom auf iphone) ---------- */
+  html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html body .cv input.eingabe, html body .pop__feld, html body .footer__mail {
+    height: 48px !important; font-size: 16px !important; font-weight: 400 !important; }
+  html body textarea, html body .cv textarea.eingabe { height: 120px !important; font-size: 16px !important; font-weight: 400 !important; padding-top: 14px !important; }
+  html body input::placeholder, html body textarea::placeholder { font-weight: 400 !important; }
+  html body .feld > span, html body .cv .sec > p.ft.c-salbei.eingabe-label { font-size: 14px !important; }
+  html body .opt-k, html body .opt-k * { font-size: 14px !important; }
+
+  /* ---------- footer ---------- */
+  html body .footer__titel { font-family: var(--f-kopf) !important; font-weight: 800 !important; font-size: 24px !important; line-height: 1.1 !important; letter-spacing: -.8px !important; }
+  html body .footer__text, html body .footer__danke, html body .footer__hinweis { font-size: 14px !important; line-height: 1.4 !important; }
+  html body .footer__copy { font-size: 12px !important; }
 }
