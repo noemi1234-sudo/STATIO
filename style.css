@@ -1034,4 +1034,7 @@ a.kachel:hover img, .kachel:hover + img.zoom { transform: scale(1.03); }
   html body .mh-block--salbei > .btn { margin-top: 16px !important; }
   html body .mh-band--ueber { padding-bottom: 40px !important; }
   html body .nav__mobil .nav__login { font: inherit; color: inherit; text-align: left; padding: 0; background: none; }
+  /* persönliche daten: werte nicht wie eingabefelder behandeln */
+  html body input.sx-wert:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { height: auto !important; padding: 6px 0 !important; width: 62% !important; font-size: 14px !important; text-overflow: ellipsis; }
+  html body .edit input.sx-wert:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { padding: 8px 12px !important; }
 }
