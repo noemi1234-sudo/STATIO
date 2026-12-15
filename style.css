@@ -1001,6 +1001,36 @@ a.kachel:hover img, .kachel:hover + img.zoom { transform: scale(1.03); }
   html body .liste > *:last-child:nth-child(odd) { grid-column: auto !important; justify-self: stretch !important; width: auto !important; }
   /* checkliste: titel, preis und auswahl mittig zum bild */
   html body .posten2 { grid-template-areas: "bild ." "bild text" "bild preis" "bild wahl" "bild ." !important; grid-template-rows: 1fr auto auto auto 1fr !important; row-gap: 0 !important; }
-  html body .posten2__preis { margin-top: 2px !important; }
-  html body .posten2 .wahl2, html body .posten2__rechts .wahl2 { margin-top: 6px !important; }
+  html body .posten2__name { line-height: 18px !important; margin: 0 !important; }
+  html body .posten2__preis { margin-top: 6px !important; line-height: 16px !important; }
+  html body .posten2 .wahl2, html body .posten2__rechts .wahl2 { margin-top: 6px !important; height: 20px !important; align-items: center !important; }
+
+  /* benachrichtigung-popup kompakt */
+  html body #benachrichtigung { width: calc(100vw - 24px) !important; max-height: 90vh !important; }
+  html body #benachrichtigung .ben__kopf { padding: 22px 20px 22px !important; }
+  html body #benachrichtigung .ben__ic { width: 36px !important; height: 36px !important; }
+  html body #benachrichtigung .ben__ic svg { width: 18px !important; height: 18px !important; }
+  html body #benachrichtigung .schliessen { right: 20px !important; top: 22px !important; width: 32px !important; height: 32px !important; }
+  html body #benachrichtigung .ben__titel { font-size: 26px !important; line-height: 1 !important; letter-spacing: -1px !important; margin-top: 14px !important; }
+  html body #benachrichtigung .ben__kopf .ft { margin-top: 8px !important; }
+  html body #benachrichtigung .ben__form { padding: 20px 20px 22px !important; }
+  html body #benachrichtigung .ben__form > .h4 { font-size: 14px !important; margin-top: 18px !important; }
+  html body #benachrichtigung .ben__form > .h4:first-child { margin-top: 0 !important; }
+  html body #benachrichtigung .pop__feld { height: 40px !important; margin-top: 8px !important; }
+  html body #benachrichtigung .themen { gap: 8px !important; margin-top: 8px !important; }
+  html body #benachrichtigung .themen button { height: 40px !important; padding: 0 14px !important; display: flex !important; align-items: center !important; gap: 10px !important; border-radius: 10px !important; }
+  html body #benachrichtigung .themen button span { font-size: 14px !important; }
+  html body #benachrichtigung .themen .th-ic { width: 16px !important; height: 16px !important; margin: 0 !important; }
+  html body #benachrichtigung .themen button i { top: 50% !important; right: 14px !important; transform: translateY(-50%) !important; width: 18px !important; height: 18px !important; }
+  html body #benachrichtigung .haeufig { height: 40px !important; padding: 4px !important; margin-top: 8px !important; }
+  html body #benachrichtigung .haeufig button { font-size: 14px !important; }
+  html body #benachrichtigung label.ft { font-size: 13px !important; margin-top: 18px !important; gap: 10px !important; }
+  html body #benachrichtigung label.ft input { width: 18px !important; height: 18px !important; }
+  html body #benachrichtigung .btn { margin-top: 18px !important; }
+
+  /* startseite: stützpunkt-abschnitt kürzer, gebäude ragt ins bild darüber */
+  html body .mh-block--salbei { padding-top: 1px !important; padding-bottom: 32px !important; overflow: visible !important; position: relative; z-index: 2; }
+  html body .mh-block--salbei .mh-pod { width: 74% !important; margin: -34px -4px 8px auto !important; display: block !important; position: relative; z-index: 3; }
+  html body .mh-block--salbei > .btn { margin-top: 16px !important; }
+  html body .mh-band--ueber { padding-bottom: 40px !important; }
 }
