@@ -208,7 +208,7 @@ function navHTML(seite, dunkel) {
       ${l("einsteiger.html", "einsteiger", "einsteiger")}
       ${l("ausruestung.html", "ausrüstung", "ausruestung")}
       ${l("fundstuecke.html", "fundstücke", "fundstuecke")}
-      <span class="nav__mobil"><a href="merkliste.html">merkliste</a><a href="bestellungen.html">meine bestellungen</a><a href="ueber-uns.html">über statio</a><a href="hilfe.html">hilfe &amp; support</a></span>
+      <span class="nav__mobil">${angemeldet() ? '<a href="persoenliche-daten.html">mein konto</a>' : '<button type="button" class="nav__login" data-login="anmelden">anmelden</button>'}<a href="merkliste.html">merkliste</a><a href="bestellungen.html">meine bestellungen</a><a href="ueber-uns.html">über statio</a><a href="hilfe.html">hilfe &amp; support</a></span>
     </nav>
     <div class="nav__icons">
     <button class="nav__ic" data-suche aria-label="suche">${ICON.suche}</button>
@@ -400,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (t.matches("[data-toast]")) { e.preventDefault(); toast(t.dataset.toast); }
     else if (t.matches("[data-pfad-konto]")) { e.stopPropagation(); const n = document.querySelector(".nav [data-konto]"); scrollTo({ top: 0, behavior: "smooth" }); n && n.click(); }
     else if (t.matches("[data-konto]")) { e.stopPropagation(); const k = document.getElementById("konto"); k.classList.toggle("ist-an", !!angemeldet()); k.classList.toggle("offen"); kontoIconSync(); }
-    else if (t.matches("[data-login]")) { loginTab(t.dataset.login); oeffne("login"); }
+    else if (t.matches("[data-login]")) { document.getElementById("nav-links").classList.remove("offen"); loginTab(t.dataset.login); oeffne("login"); }
     else if (t.matches("[data-tab]")) loginTab(t.dataset.tab);
     else if (t.matches("[data-benachrichtigung]")) { e.preventDefault(); document.getElementById("ben-form-wrap").style.display = ""; document.getElementById("ben-ok-wrap").style.display = "none"; document.getElementById("benachrichtigung").classList.remove("klein"); oeffne("benachrichtigung"); }
     else if (t.matches("[data-abmelden]")) { e.preventDefault(); speicher.schreiben("statio-angemeldet", false); if (/bestell|merkliste/.test(location.pathname)) location.href = "index.html"; else { schliesseAlles(); document.querySelectorAll("[data-konto]").forEach(b => b.classList.remove("nav__ic--an")); toast("du bist abgemeldet."); } }

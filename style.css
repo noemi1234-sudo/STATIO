@@ -1033,4 +1033,5 @@ a.kachel:hover img, .kachel:hover + img.zoom { transform: scale(1.03); }
   html body .mh-block--salbei .mh-pod { width: 74% !important; margin: -34px -4px 8px auto !important; display: block !important; position: relative; z-index: 3; }
   html body .mh-block--salbei > .btn { margin-top: 16px !important; }
   html body .mh-band--ueber { padding-bottom: 40px !important; }
+  html body .nav__mobil .nav__login { font: inherit; color: inherit; text-align: left; padding: 0; background: none; }
 }
